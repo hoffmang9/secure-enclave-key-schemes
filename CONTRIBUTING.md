@@ -23,9 +23,9 @@ the three devices measured so far.
    sweep (`ios-probe-sweep/` on iOS/iPadOS, `macos-sweep/` on macOS). See
    the README's "Building and running" section.
 2. Open an issue with the **Results submission** form, or open a
-   pull request that adds your files under `results/`, in a new folder
+   pull request that adds your files under `results/`, as flat files
    named for the device and OS, for example
-   `results/public-api/<model>-<os-version>/`.
+   `results/public-api/<model>-<os-version>.tsv` (and `-all.tsv`).
 3. Attach the TSV output:
    - probe: the `--tsv --all` output (every row, including unsupported
      ones), and optionally the default TSV;

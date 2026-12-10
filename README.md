@@ -263,7 +263,7 @@ If the size is omitted, these defaults apply:
 **How the sweep works (private API):**
 
 1. **Key types:** 333 type strings × 26 sizes, about 8,658 attempts.
-2. **Sizes:** for every type that created a key, sizes 1–1024 and 1056–8192, with and without an access control (18,594 attempts).
+2. **Sizes:** for every type that created a key, sizes 1–1024 plus 1056, 1088, 1152, 1280, 1536, 2048, 3072, 4096 and 8192, with and without an access control (18,594 attempts).
 3. **Algorithms:** for every key created, all 99 exported `kSecKeyAlgorithm*` constants × sign, verify, encrypt, decrypt, key exchange, encapsulate and decapsulate, with real round trips.
 4. **Cross-checks** against software CryptoKit.
 5. **Symbol and runtime scan** of CryptoKit, CryptoTokenKit, Security and AppleKeyStore to find hidden types.
