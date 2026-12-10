@@ -37,6 +37,7 @@
 ├── README.md                 This document
 ├── LICENSE                   Apache License 2.0
 ├── NOTICE                    Copyright notice
+├── CONTRIBUTING.md           How to contribute results and code
 ├── probe/                    Public-API probe
 │   ├── probe.swift           The probe (macOS command-line runner included)
 │   └── ios/                  SwiftUI wrapper and XCTest for iOS
@@ -281,6 +282,17 @@ If the size is omitted, these defaults apply:
 - **iPhone-only symbols:** the iPhone was checked against the Mac's export lists, so a symbol that exists only on the iPhone wouldn't have been noticed.
 - **Managed devices:** behaviour on supervised or MDM-managed devices wasn't checked.
 - **Scope:** the results cover these three devices and OS versions only.
+
+## Contributing
+
+Contributions are welcome: results from other Apple devices and OS
+versions, code fixes, and documentation. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to submit results and what to
+leave out (no device UDIDs, serial numbers, team IDs or signing material).
+
+**Expanding this project to Android is invited.** We welcome pull requests
+and issues for an equivalent probe of Android Keystore, StrongBox and TEE
+key scheme support, with a comparable results format.
 
 ## License
 

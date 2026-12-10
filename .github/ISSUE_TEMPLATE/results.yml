@@ -1,0 +1,88 @@
+name: Results submission
+description: Share probe or sweep results from another device or OS version.
+title: "Results: <model identifier>, <OS version>"
+labels:
+  - results
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing results. Please read CONTRIBUTING.md first.
+
+        **Do not include device UDIDs, serial numbers, Apple team IDs,
+        signing identities, certificates, provisioning profiles, user or
+        host names, or home directory paths.** Model identifiers such as
+        `iPhone19,2` or `Mac16,11` are fine.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Apple (macOS)
+        - Apple (iOS/iPadOS)
+        - Android
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Device model identifier
+      description: The hardware model identifier, not a serial number or UDID.
+      placeholder: e.g. iPhone19,2, Mac16,11, or the Android model
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip or SoC
+      placeholder: e.g. Apple M4, A19 Pro
+    validations:
+      required: false
+  - type: input
+    id: os
+    attributes:
+      label: OS version and build
+      placeholder: e.g. iOS 27.2.1 (24B156), macOS 27.2.1 (26B131)
+    validations:
+      required: true
+  - type: textarea
+    id: probe
+    attributes:
+      label: Probe output (TSV)
+      description: >-
+        Paste the public-API probe TSV output (preferably `--tsv --all`), or
+        attach the file by dragging it into this box. Use a collapsed
+        section or an attachment for large output.
+    validations:
+      required: false
+  - type: textarea
+    id: sweep
+    attributes:
+      label: Sweep output
+      description: >-
+        Attach the completeness sweep output files (for example
+        keytype-sweep.tsv, size-sweep.tsv, algorithm-matrix.tsv,
+        cross-checks.txt), or say which ones you ran. Android contributors
+        can attach output from an equivalent probe.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: >-
+        Xcode or toolchain version, how the app was signed and run, anything
+        that differs from the published results, and anything unusual.
+    validations:
+      required: false
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Confirmation
+      options:
+        - label: >-
+            I checked that this submission contains no device identifiers
+            (UDID, serial number, etc.) and no signing material (team ID,
+            certificates, provisioning profiles, keys).
+          required: true

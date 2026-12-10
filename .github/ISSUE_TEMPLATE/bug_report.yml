@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a problem building or running the probe or sweep.
+title: "Bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include device UDIDs, serial numbers, Apple team IDs
+        or signing material in logs or screenshots.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Public-API probe (probe/)
+        - iOS probe + sweep app (ios-probe-sweep/)
+        - macOS sweep app (macos-sweep/)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Device model identifier, OS version and build, Xcode version.
+      placeholder: e.g. Mac16,11, macOS 27.0.1 (26A434), Xcode 27.2
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build errors or output
+      description: Paste relevant errors. Remove any personal or device identifiers first.
+      render: shell
+    validations:
+      required: false

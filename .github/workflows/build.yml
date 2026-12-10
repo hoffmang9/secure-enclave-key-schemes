@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Hosted macOS runners are virtual machines with no Secure Enclave, so
+    # this job only checks that everything compiles. It cannot run the probe
+    # or the sweep; those need a real Apple silicon Mac or iPhone.
+    runs-on: macos-latest
+    steps:
+      # actions/checkout v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Show toolchain versions
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build macOS completeness sweep (unsigned)
+        working-directory: macos-sweep
+        run: |
+          xcodegen generate
+          xcodebuild -project SESweep.xcodeproj -scheme SESweep \
+            -destination 'platform=macOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Build iOS probe + sweep app (generic iOS, unsigned)
+        working-directory: ios-probe-sweep
+        run: |
+          xcodegen generate
+          xcodebuild -project SEProbe.xcodeproj -scheme SEProbe \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+
+      - name: Compile public-API probe with swiftc
+        run: swiftc -O probe/probe.swift -o "$RUNNER_TEMP/se-probe"
