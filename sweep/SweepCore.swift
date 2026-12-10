@@ -85,6 +85,30 @@ func runConstants(_ out: SweepOutput) -> SweepConstants {
     return SweepConstants(keyTypeConsts: keyTypeConsts, sizeConsts: sizeConsts, algConsts: algConsts)
 }
 
+private let secOpEncapsulate = SecKeyOperationType(rawValue: 5)!  // SPI operation type, not in the public SDK
+private let secOpDecapsulate = SecKeyOperationType(rawValue: 6)!  // SPI operation type, not in the public SDK
+
+enum SweepOp: String, CaseIterable {
+    case sign, verify, encrypt, decrypt, keyExchange, encapsulate, decapsulate
+    var usesPrivateKey: Bool {
+        switch self {
+        case .sign, .decrypt, .keyExchange, .decapsulate: return true
+        case .verify, .encrypt, .encapsulate: return false
+        }
+    }
+    var secOperation: SecKeyOperationType {
+        switch self {
+        case .sign: return .sign
+        case .verify: return .verify
+        case .encrypt: return .encrypt
+        case .decrypt: return .decrypt
+        case .keyExchange: return .keyExchange
+        case .encapsulate: return secOpEncapsulate
+        case .decapsulate: return secOpDecapsulate
+        }
+    }
+}
+
 func runKeyTypeAndSizeSweep(_ out: SweepOutput, _ c: SweepConstants) {
     // ---------- 2. key-type sweep ----------
     var candidates: [(String, String)] = []  // (label, value)
@@ -101,22 +125,19 @@ func runKeyTypeAndSizeSweep(_ out: SweepOutput, _ c: SweepConstants) {
 
     var lines = ["label\ttype_value\tsize\tacl\tcreated\terror"]
     var created: [(String, String, String, Any?)] = []
+    var hist: [String: [String: Int]] = [:]
     for (l, v) in candidates {
         for (sl, s) in baseSizes {
             let (k, e) = makeKey(type: v, size: s, usage: true)
             lines.append("\(l)\t\(v)\t\(sl)\tprivateKeyUsage\t\(k != nil ? "yes" : "no")\t\(e)")
             if k != nil { created.append((l, v, sl, s)) }
+            let outcome = k != nil ? "CREATED" : String(e.prefix(60))
+            hist[v, default: [:]][outcome, default: 0] += 1
         }
     }
     out.write("keytype-sweep.tsv", lines)
 
     // error histogram per type
-    var hist: [String: [String: Int]] = [:]
-    for line in lines.dropFirst() {
-        let c = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-        let key = c[1]; let e = c[4] == "yes" ? "CREATED" : String(c[5].prefix(60))
-        hist[key, default: [:]][e, default: 0] += 1
-    }
     var hl = ["type_value\toutcome\tcount"]
     for (k, v) in hist.sorted(by: { $0.key < $1.key }) { for (e, n) in v.sorted(by: { $0.key < $1.key }) { hl.append("\(k)\t\(e)\t\(n)") } }
     out.write("keytype-histogram.tsv", hl)
@@ -156,46 +177,45 @@ func runKeyTypeAndSizeSweep(_ out: SweepOutput, _ c: SweepConstants) {
         let msg = Data("se-sweep test message".utf8)
         let dig = Data(SHA256.hash(data: msg))
         for (an, alg) in c.algConsts {
-            let ops: [(String, SecKey, SecKeyOperationType)] = [("sign", k, .sign), ("verify", pub, .verify), ("encrypt", pub, .encrypt), ("decrypt", k, .decrypt), ("keyExchange", k, .keyExchange), ("encapsulate", pub, SecKeyOperationType(rawValue: 5)!), ("decapsulate", k, SecKeyOperationType(rawValue: 6)!)]
-            for (on, key, op) in ops {
-                let sup = SecKeyIsAlgorithmSupported(key, op, alg)
+            for op in SweepOp.allCases {
+                let key = op.usesPrivateKey ? k : pub
+                let sup = SecKeyIsAlgorithmSupported(key, op.secOperation, alg)
+                guard sup else { continue }
                 var rtOK = ""
-                if sup {
-                    var ee: Unmanaged<CFError>?
-                    switch on {
-                    case "sign":
-                        let input = an.contains("Digest") || an.hasSuffix("RFC4754") || an.hasSuffix("X962") || an.hasSuffix("Raw") ? dig : msg
-                        if let sg = SecKeyCreateSignature(k, alg, input as CFData, &ee) as Data? {
-                            rtOK = SecKeyVerifySignature(pub, alg, input as CFData, sg as CFData, nil) ? "yes" : "verify-failed"
-                        } else { rtOK = "no " + errStr(ee) }
-                    case "encrypt":
-                        if let ct = SecKeyCreateEncryptedData(pub, alg, Data(repeating: 7, count: 16) as CFData, &ee) as Data? {
+                var ee: Unmanaged<CFError>?
+                switch op {
+                case .sign:
+                    let input = an.contains("Digest") || an.hasSuffix("RFC4754") || an.hasSuffix("X962") || an.hasSuffix("Raw") ? dig : msg
+                    if let sg = SecKeyCreateSignature(k, alg, input as CFData, &ee) as Data? {
+                        rtOK = SecKeyVerifySignature(pub, alg, input as CFData, sg as CFData, nil) ? "yes" : "verify-failed"
+                    } else { rtOK = "no " + errStr(ee) }
+                case .encrypt:
+                    if let ct = SecKeyCreateEncryptedData(pub, alg, Data(repeating: 7, count: 16) as CFData, &ee) as Data? {
+                        var e3: Unmanaged<CFError>?
+                        let pt = SecKeyCreateDecryptedData(k, alg, ct as CFData, &e3) as Data?
+                        if let pt = pt {
+                            rtOK = pt == Data(repeating: 7, count: 16) ? "yes" : "mismatch"
+                        } else {
+                            rtOK = "decrypt-failed " + errStr(e3)
+                        }
+                    } else { rtOK = "no " + errStr(ee) }
+                case .keyExchange:
+                    // Same-type software peer isn't generic; use own public key (self-DH) to test the op.
+                    let params = [SecKeyKeyExchangeParameter.requestedSize.rawValue: 32] as CFDictionary
+                    rtOK = SecKeyCopyKeyExchangeResult(k, alg, pub, params, &ee) != nil ? "yes(self)" : "no " + errStr(ee)
+                case .encapsulate:
+                    if let enc = encapFn, let dec = decapFn {
+                        var shared: Unmanaged<CFData>?
+                        if let ek = enc(pub, alg.rawValue, &shared, &ee)?.takeRetainedValue() {
+                            let sh = shared?.takeRetainedValue() as Data?
                             var e3: Unmanaged<CFError>?
-                            let pt = SecKeyCreateDecryptedData(k, alg, ct as CFData, &e3) as Data?
-                            if let pt = pt {
-                                rtOK = pt == Data(repeating: 7, count: 16) ? "yes" : "mismatch"
-                            } else {
-                                rtOK = "decrypt-failed " + errStr(e3)
-                            }
+                            let d2 = dec(k, alg.rawValue, ek, &e3)?.takeRetainedValue() as Data?
+                            rtOK = (sh != nil && sh == d2) ? "yes" : "decap-failed " + errStr(e3)
                         } else { rtOK = "no " + errStr(ee) }
-                    case "keyExchange":
-                        // Same-type software peer isn't generic; use own public key (self-DH) to test the op.
-                        let params = [SecKeyKeyExchangeParameter.requestedSize.rawValue: 32] as CFDictionary
-                        rtOK = SecKeyCopyKeyExchangeResult(k, alg, pub, params, &ee) != nil ? "yes(self)" : "no " + errStr(ee)
-                    case "encapsulate":
-                        if let enc = encapFn, let dec = decapFn {
-                            var shared: Unmanaged<CFData>?
-                            if let ek = enc(pub, alg.rawValue, &shared, &ee)?.takeRetainedValue() {
-                                let sh = shared?.takeRetainedValue() as Data?
-                                var e3: Unmanaged<CFError>?
-                                let d2 = dec(k, alg.rawValue, ek, &e3)?.takeRetainedValue() as Data?
-                                rtOK = (sh != nil && sh == d2) ? "yes" : "decap-failed " + errStr(e3)
-                            } else { rtOK = "no " + errStr(ee) }
-                        } else { rtOK = "spi-missing" }
-                    default: break
-                    }
+                    } else { rtOK = "spi-missing" }
+                default: break
                 }
-                if sup { ml.append("\(rt)\t\(rb)\t\(an)\t\(on)\t\(on == "sign" || on == "decrypt" || on == "keyExchange" || on == "decapsulate" ? "private" : "public")\tyes\t\(clean(rtOK))") }
+                ml.append("\(rt)\t\(rb)\t\(an)\t\(op.rawValue)\t\(op.usesPrivateKey ? "private" : "public")\tyes\t\(clean(rtOK))")
             }
         }
         ml.append("\(rt)\t\(rb)\t(matrix)\t\(c.algConsts.count) algorithms x 7 ops checked\t\t\t")
@@ -296,41 +316,63 @@ func runCrossChecks(_ out: SweepOutput) {
         } else { rec("X25519-SE\tno toid attribute; keys: \(attrs.keys.sorted())") }
     }
     // ML-KEM SE (110) vs software encapsulation; ML-DSA SE (111) vs software verify
-    for (sz, label) in [("768", "MLKEM768"), ("1024", "MLKEM1024")] {
-        if case let (k?, _) = makeKey(type: "110", size: sz, usage: true), let pub = SecKeyCopyPublicKey(k), let praw = SecKeyCopyExternalRepresentation(pub, nil) as Data?, let dec = decapFn {
-            do {
-                var shared: Data; var ct: Data
-                if label == "MLKEM768" { let r = try MLKEM768.PublicKey(rawRepresentation: praw).encapsulate(); shared = r.sharedSecret.withUnsafeBytes{Data($0)}; ct = r.encapsulated }
-                else { let r = try MLKEM1024.PublicKey(rawRepresentation: praw).encapsulate(); shared = r.sharedSecret.withUnsafeBytes{Data($0)}; ct = r.encapsulated }
-                var e: Unmanaged<CFError>?
-                let alg = sym("kSecKeyAlgorithmKEMMLKEM") as! CFString
-                let d = dec(k, alg, ct as CFData, &e)?.takeRetainedValue() as Data?
-                rec("\(label)-SecKey-SE\tsoftware_encapsulate -> SE_decapsulate equal: \(d == shared) \(d == nil ? errStr(e) : "")")
-            } catch { rec("\(label)-SecKey-SE\tsoftware side threw \(error)") }
+    let kemCases: [(sz: String, label: String, encapsulate: (Data) throws -> (shared: Data, ct: Data))] = [
+        ("768", "MLKEM768", { praw in
+            let r = try MLKEM768.PublicKey(rawRepresentation: praw).encapsulate()
+            return (r.sharedSecret.withUnsafeBytes { Data($0) }, r.encapsulated)
+        }),
+        ("1024", "MLKEM1024", { praw in
+            let r = try MLKEM1024.PublicKey(rawRepresentation: praw).encapsulate()
+            return (r.sharedSecret.withUnsafeBytes { Data($0) }, r.encapsulated)
+        }),
+    ]
+    kemLoop: do {
+        guard let dec = decapFn else {
+            for (_, label, _) in kemCases { rec("\(label)-SecKey-SE\tspi-missing") }
+            break kemLoop
+        }
+        for (sz, label, encapsulate) in kemCases {
+            if case let (k?, _) = makeKey(type: "110", size: sz, usage: true), let pub = SecKeyCopyPublicKey(k), let praw = SecKeyCopyExternalRepresentation(pub, nil) as Data? {
+                do {
+                    let (shared, ct) = try encapsulate(praw)
+                    var e: Unmanaged<CFError>?
+                    let alg = sym("kSecKeyAlgorithmKEMMLKEM") as! CFString
+                    let d = dec(k, alg, ct as CFData, &e)?.takeRetainedValue() as Data?
+                    rec("\(label)-SecKey-SE\tsoftware_encapsulate -> SE_decapsulate equal: \(d == shared) \(d == nil ? errStr(e) : "")")
+                } catch { rec("\(label)-SecKey-SE\tsoftware side threw \(error)") }
+            }
         }
     }
-    for (sz, label) in [("65", "MLDSA65"), ("87", "MLDSA87")] {
+    let mldsaCases: [(sz: String, label: String, verify: (Data, Data, Data) -> Bool)] = [
+        ("65", "MLDSA65", { praw, sig, msg in (try? MLDSA65.PublicKey(rawRepresentation: praw).isValidSignature(sig, for: msg)) ?? false }),
+        ("87", "MLDSA87", { praw, sig, msg in (try? MLDSA87.PublicKey(rawRepresentation: praw).isValidSignature(sig, for: msg)) ?? false }),
+    ]
+    for (sz, label, verify) in mldsaCases {
         if case let (k?, _) = makeKey(type: "111", size: sz, usage: true), let pub = SecKeyCopyPublicKey(k), let praw = SecKeyCopyExternalRepresentation(pub, nil) as Data? {
             let msg = Data("cross-check".utf8)
             var e: Unmanaged<CFError>?
             let alg = SecKeyAlgorithm(rawValue: sym("kSecKeyAlgorithmMLDSASignatureMessage") as! CFString)
             if let sig = SecKeyCreateSignature(k, alg, msg as CFData, &e) as Data? {
-                let ok: Bool
-                if label == "MLDSA65" { ok = (try? MLDSA65.PublicKey(rawRepresentation: praw).isValidSignature(sig, for: msg)) ?? false }
-                else { ok = (try? MLDSA87.PublicKey(rawRepresentation: praw).isValidSignature(sig, for: msg)) ?? false }
+                let ok = verify(praw, sig, msg)
                 rec("\(label)-SecKey-SE\tsig_len=\(sig.count) CryptoKit_software_verify=\(ok)")
             } else { rec("\(label)-SecKey-SE\tsign failed \(errStr(e))") }
         }
     }
     // PKA P-256 (2147483678) vs software ECDSA verify
-    for sz in [256, 384] {
+    let ecdsaCases: [(sz: Int, alg: SecKeyAlgorithm, verify: (Data, Data, Data) -> Bool)] = [
+        (256, .ecdsaSignatureMessageX962SHA256, { praw, sig, msg in
+            (try? P256.Signing.PublicKey(x963Representation: praw).isValidSignature(P256.Signing.ECDSASignature(derRepresentation: sig), for: msg)) ?? false
+        }),
+        (384, .ecdsaSignatureMessageX962SHA384, { praw, sig, msg in
+            (try? P384.Signing.PublicKey(x963Representation: praw).isValidSignature(P384.Signing.ECDSASignature(derRepresentation: sig), for: msg)) ?? false
+        }),
+    ]
+    for (sz, alg, verify) in ecdsaCases {
         if case let (k?, _) = makeKey(type: "2147483678", size: sz, usage: true), let pub = SecKeyCopyPublicKey(k), let praw = SecKeyCopyExternalRepresentation(pub, nil) as Data? {
             let msg = Data("cross-check".utf8)
             var e: Unmanaged<CFError>?
-            let alg: SecKeyAlgorithm = sz == 256 ? .ecdsaSignatureMessageX962SHA256 : .ecdsaSignatureMessageX962SHA384
             if let sig = SecKeyCreateSignature(k, alg, msg as CFData, &e) as Data? {
-                let ok = sz == 256 ? ((try? P256.Signing.PublicKey(x963Representation: praw).isValidSignature(P256.Signing.ECDSASignature(derRepresentation: sig), for: msg)) ?? false)
-                                   : ((try? P384.Signing.PublicKey(x963Representation: praw).isValidSignature(P384.Signing.ECDSASignature(derRepresentation: sig), for: msg)) ?? false)
+                let ok = verify(praw, sig, msg)
                 rec("ECSECPrimeRandomPKA-\(sz)-SE\tCryptoKit_software_verify=\(ok)")
             } else { rec("ECSECPrimeRandomPKA-\(sz)-SE\tsign failed \(errStr(e))") }
         }
