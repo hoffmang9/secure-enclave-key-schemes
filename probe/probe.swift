@@ -848,11 +848,15 @@ func summaryLines(rows: [Row]) -> [String] {
 }
 
 #if canImport(CryptoKit)
-// CryptoKit docs: https://developer.apple.com/documentation/cryptokit/secureenclave/p256
-@available(macOS 10.15, iOS 13.0, *)
-func probeCryptoKitP256Signing(_ rows: inout [Row]) {
-    let typeName = "SecureEnclave.P256.Signing"
+struct CryptoKitProbe {
+    let typeName: String
+    let algorithm: String
+    let operation: String
+    let mismatch: String
+    let makeKey: (SecAccessControl?) throws -> () throws -> Bool
+}
 
+func probeCryptoKitType(_ rows: inout [Row], _ probe: CryptoKitProbe) {
     for variant in ["default", "privateKeyUsage"] {
         var accessControl: SecAccessControl?
         if variant == "privateKeyUsage" {
@@ -860,7 +864,7 @@ func probeCryptoKitP256Signing(_ rows: inout [Row]) {
             guard let acl = accessControlResult.acl else {
                 rows.append(Row(
                     api: "CryptoKit",
-                    type: typeName,
+                    type: probe.typeName,
                     accessControl: variant,
                     created: "no",
                     error: accessControlResult.error,
@@ -873,18 +877,11 @@ func probeCryptoKitP256Signing(_ rows: inout [Row]) {
         }
 
         do {
-            let key: SecureEnclave.P256.Signing.PrivateKey
-            if let accessControl = accessControl {
-                key = try SecureEnclave.P256.Signing.PrivateKey(
-                    accessControl: accessControl
-                )
-            } else {
-                key = try SecureEnclave.P256.Signing.PrivateKey()
-            }
+            let roundTrip = try probe.makeKey(accessControl)
 
             rows.append(Row(
                 api: "CryptoKit",
-                type: typeName,
+                type: probe.typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
@@ -892,30 +889,28 @@ func probeCryptoKitP256Signing(_ rows: inout [Row]) {
             ))
 
             do {
-                let message = Data(repeating: 0x42, count: 32)
-                let signature = try key.signature(for: message)
-                let valid = key.publicKey.isValidSignature(signature, for: message)
+                let ok = try roundTrip()
                 rows.append(Row(
                     api: "CryptoKit",
-                    type: typeName,
+                    type: probe.typeName,
                     accessControl: variant,
                     created: "yes",
-                    error: valid ? "" : "signature verification returned false",
-                    algorithm: "ECDSA-P256",
-                    operation: "sign+verify",
+                    error: ok ? "" : probe.mismatch,
+                    algorithm: probe.algorithm,
+                    operation: probe.operation,
                     key: "private",
-                    supported: valid ? "yes" : "no",
-                    roundtrip: valid ? "yes" : "no"
+                    supported: ok ? "yes" : "no",
+                    roundtrip: ok ? "yes" : "no"
                 ))
             } catch {
                 rows.append(Row(
                     api: "CryptoKit",
-                    type: typeName,
+                    type: probe.typeName,
                     accessControl: variant,
                     created: "yes",
                     error: describe(error),
-                    algorithm: "ECDSA-P256",
-                    operation: "sign+verify",
+                    algorithm: probe.algorithm,
+                    operation: probe.operation,
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
@@ -924,7 +919,7 @@ func probeCryptoKitP256Signing(_ rows: inout [Row]) {
         } catch {
             rows.append(Row(
                 api: "CryptoKit",
-                type: typeName,
+                type: probe.typeName,
                 accessControl: variant,
                 created: "no",
                 error: describe(error),
@@ -935,97 +930,60 @@ func probeCryptoKitP256Signing(_ rows: inout [Row]) {
     }
 }
 
+// CryptoKit docs: https://developer.apple.com/documentation/cryptokit/secureenclave/p256
 @available(macOS 10.15, iOS 13.0, *)
-func probeCryptoKitP256KeyAgreement(_ rows: inout [Row]) {
-    let typeName = "SecureEnclave.P256.KeyAgreement"
-
-    for variant in ["default", "privateKeyUsage"] {
-        var accessControl: SecAccessControl?
-        if variant == "privateKeyUsage" {
-            let accessControlResult = makePrivateKeyUsageAccessControl()
-            guard let acl = accessControlResult.acl else {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "no",
-                    error: accessControlResult.error,
-                    operation: "generate",
-                    supported: "no"
-                ))
-                continue
+func cryptoKitProbes() -> [CryptoKitProbe] {
+    [
+        CryptoKitProbe(
+            typeName: "SecureEnclave.P256.Signing",
+            algorithm: "ECDSA-P256",
+            operation: "sign+verify",
+            mismatch: "signature verification returned false",
+            makeKey: { accessControl in
+                let key: SecureEnclave.P256.Signing.PrivateKey
+                if let accessControl = accessControl {
+                    key = try SecureEnclave.P256.Signing.PrivateKey(
+                        accessControl: accessControl
+                    )
+                } else {
+                    key = try SecureEnclave.P256.Signing.PrivateKey()
+                }
+                return {
+                    let message = Data(repeating: 0x42, count: 32)
+                    let signature = try key.signature(for: message)
+                    return key.publicKey.isValidSignature(signature, for: message)
+                }
             }
-            accessControl = acl
-        }
-
-        do {
-            let key: SecureEnclave.P256.KeyAgreement.PrivateKey
-            if let accessControl = accessControl {
-                key = try SecureEnclave.P256.KeyAgreement.PrivateKey(
-                    accessControl: accessControl
-                )
-            } else {
-                key = try SecureEnclave.P256.KeyAgreement.PrivateKey()
+        ),
+        CryptoKitProbe(
+            typeName: "SecureEnclave.P256.KeyAgreement",
+            algorithm: "ECDH-P256",
+            operation: "keyAgreement",
+            mismatch: "shared secrets differ",
+            makeKey: { accessControl in
+                let key: SecureEnclave.P256.KeyAgreement.PrivateKey
+                if let accessControl = accessControl {
+                    key = try SecureEnclave.P256.KeyAgreement.PrivateKey(
+                        accessControl: accessControl
+                    )
+                } else {
+                    key = try SecureEnclave.P256.KeyAgreement.PrivateKey()
+                }
+                return {
+                    let softwareKey = P256.KeyAgreement.PrivateKey()
+                    let firstSecret = try key.sharedSecretFromKeyAgreement(
+                        with: softwareKey.publicKey
+                    )
+                    let secondSecret = try softwareKey.sharedSecretFromKeyAgreement(
+                        with: key.publicKey
+                    )
+                    let firstData = firstSecret.withUnsafeBytes { Data($0) }
+                    let secondData = secondSecret.withUnsafeBytes { Data($0) }
+                    return firstData == secondData
+                }
             }
-
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "yes",
-                operation: "generate",
-                supported: "yes"
-            ))
-
-            do {
-                let softwareKey = P256.KeyAgreement.PrivateKey()
-                let firstSecret = try key.sharedSecretFromKeyAgreement(
-                    with: softwareKey.publicKey
-                )
-                let secondSecret = try softwareKey.sharedSecretFromKeyAgreement(
-                    with: key.publicKey
-                )
-                let firstData = firstSecret.withUnsafeBytes { Data($0) }
-                let secondData = secondSecret.withUnsafeBytes { Data($0) }
-                let matched = firstData == secondData
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: matched ? "" : "shared secrets differ",
-                    algorithm: "ECDH-P256",
-                    operation: "keyAgreement",
-                    key: "private",
-                    supported: matched ? "yes" : "no",
-                    roundtrip: matched ? "yes" : "no"
-                ))
-            } catch {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: describe(error),
-                    algorithm: "ECDH-P256",
-                    operation: "keyAgreement",
-                    key: "private",
-                    supported: "no",
-                    roundtrip: "no"
-                ))
-            }
-        } catch {
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "no",
-                error: describe(error),
-                operation: "generate",
-                supported: "no"
-            ))
-        }
-    }
+        )
+    ]
 }
 
 func addPostQuantumUnavailableRows(_ rows: inout [Row], reason: String) {
@@ -1051,351 +1009,97 @@ func addPostQuantumUnavailableRows(_ rows: inout [Row], reason: String) {
 #if compiler(>=6.2)
 // CryptoKit docs: https://developer.apple.com/documentation/cryptokit/secureenclave/mlkem768
 @available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLKEM768(_ rows: inout [Row]) {
-    let typeName = "SecureEnclave.MLKEM768"
-
-    for variant in ["default", "privateKeyUsage"] {
-        var accessControl: SecAccessControl?
-        if variant == "privateKeyUsage" {
-            let accessControlResult = makePrivateKeyUsageAccessControl()
-            guard let acl = accessControlResult.acl else {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "no",
-                    error: accessControlResult.error,
-                    operation: "generate",
-                    supported: "no"
-                ))
-                continue
+func postQuantumProbes() -> [CryptoKitProbe] {
+    [
+        CryptoKitProbe(
+            typeName: "SecureEnclave.MLKEM768",
+            algorithm: "ML-KEM-768",
+            operation: "encapsulate+decapsulate",
+            mismatch: "shared secrets differ",
+            makeKey: { accessControl in
+                let key: SecureEnclave.MLKEM768.PrivateKey
+                if let accessControl = accessControl {
+                    key = try SecureEnclave.MLKEM768.PrivateKey(
+                        accessControl: accessControl
+                    )
+                } else {
+                    key = try SecureEnclave.MLKEM768.PrivateKey.generate()
+                }
+                return {
+                    let result = try key.publicKey.encapsulate()
+                    let recovered = try key.decapsulate(result.encapsulated)
+                    let sharedData = result.sharedSecret.withUnsafeBytes { Data($0) }
+                    let recoveredData = recovered.withUnsafeBytes { Data($0) }
+                    return sharedData == recoveredData
+                }
             }
-            accessControl = acl
-        }
-
-        do {
-            let key: SecureEnclave.MLKEM768.PrivateKey
-            if let accessControl = accessControl {
-                key = try SecureEnclave.MLKEM768.PrivateKey(
-                    accessControl: accessControl
-                )
-            } else {
-                key = try SecureEnclave.MLKEM768.PrivateKey.generate()
+        ),
+        CryptoKitProbe(
+            typeName: "SecureEnclave.MLKEM1024",
+            algorithm: "ML-KEM-1024",
+            operation: "encapsulate+decapsulate",
+            mismatch: "shared secrets differ",
+            makeKey: { accessControl in
+                let key: SecureEnclave.MLKEM1024.PrivateKey
+                if let accessControl = accessControl {
+                    key = try SecureEnclave.MLKEM1024.PrivateKey(
+                        accessControl: accessControl
+                    )
+                } else {
+                    key = try SecureEnclave.MLKEM1024.PrivateKey.generate()
+                }
+                return {
+                    let result = try key.publicKey.encapsulate()
+                    let recovered = try key.decapsulate(result.encapsulated)
+                    let sharedData = result.sharedSecret.withUnsafeBytes { Data($0) }
+                    let recoveredData = recovered.withUnsafeBytes { Data($0) }
+                    return sharedData == recoveredData
+                }
             }
-
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "yes",
-                operation: "generate",
-                supported: "yes"
-            ))
-
-            do {
-                let result = try key.publicKey.encapsulate()
-                let recovered = try key.decapsulate(result.encapsulated)
-                let sharedData = result.sharedSecret.withUnsafeBytes { Data($0) }
-                let recoveredData = recovered.withUnsafeBytes { Data($0) }
-                let matched = sharedData == recoveredData
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: matched ? "" : "shared secrets differ",
-                    algorithm: "ML-KEM-768",
-                    operation: "encapsulate+decapsulate",
-                    key: "private",
-                    supported: matched ? "yes" : "no",
-                    roundtrip: matched ? "yes" : "no"
-                ))
-            } catch {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: describe(error),
-                    algorithm: "ML-KEM-768",
-                    operation: "encapsulate+decapsulate",
-                    key: "private",
-                    supported: "no",
-                    roundtrip: "no"
-                ))
+        ),
+        CryptoKitProbe(
+            typeName: "SecureEnclave.MLDSA65",
+            algorithm: "ML-DSA-65",
+            operation: "sign+verify",
+            mismatch: "signature verification returned false",
+            makeKey: { accessControl in
+                let key: SecureEnclave.MLDSA65.PrivateKey
+                if let accessControl = accessControl {
+                    key = try SecureEnclave.MLDSA65.PrivateKey(
+                        accessControl: accessControl
+                    )
+                } else {
+                    key = try SecureEnclave.MLDSA65.PrivateKey()
+                }
+                return {
+                    let message = Data(repeating: 0x42, count: 32)
+                    let signature: Data = try key.signature(for: message)
+                    return key.publicKey.isValidSignature(signature, for: message)
+                }
             }
-        } catch {
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "no",
-                error: describe(error),
-                operation: "generate",
-                supported: "no"
-            ))
-        }
-    }
-}
-
-@available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLKEM1024(_ rows: inout [Row]) {
-    let typeName = "SecureEnclave.MLKEM1024"
-
-    for variant in ["default", "privateKeyUsage"] {
-        var accessControl: SecAccessControl?
-        if variant == "privateKeyUsage" {
-            let accessControlResult = makePrivateKeyUsageAccessControl()
-            guard let acl = accessControlResult.acl else {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "no",
-                    error: accessControlResult.error,
-                    operation: "generate",
-                    supported: "no"
-                ))
-                continue
+        ),
+        CryptoKitProbe(
+            typeName: "SecureEnclave.MLDSA87",
+            algorithm: "ML-DSA-87",
+            operation: "sign+verify",
+            mismatch: "signature verification returned false",
+            makeKey: { accessControl in
+                let key: SecureEnclave.MLDSA87.PrivateKey
+                if let accessControl = accessControl {
+                    key = try SecureEnclave.MLDSA87.PrivateKey(
+                        accessControl: accessControl
+                    )
+                } else {
+                    key = try SecureEnclave.MLDSA87.PrivateKey()
+                }
+                return {
+                    let message = Data(repeating: 0x42, count: 32)
+                    let signature: Data = try key.signature(for: message)
+                    return key.publicKey.isValidSignature(signature, for: message)
+                }
             }
-            accessControl = acl
-        }
-
-        do {
-            let key: SecureEnclave.MLKEM1024.PrivateKey
-            if let accessControl = accessControl {
-                key = try SecureEnclave.MLKEM1024.PrivateKey(
-                    accessControl: accessControl
-                )
-            } else {
-                key = try SecureEnclave.MLKEM1024.PrivateKey.generate()
-            }
-
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "yes",
-                operation: "generate",
-                supported: "yes"
-            ))
-
-            do {
-                let result = try key.publicKey.encapsulate()
-                let recovered = try key.decapsulate(result.encapsulated)
-                let sharedData = result.sharedSecret.withUnsafeBytes { Data($0) }
-                let recoveredData = recovered.withUnsafeBytes { Data($0) }
-                let matched = sharedData == recoveredData
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: matched ? "" : "shared secrets differ",
-                    algorithm: "ML-KEM-1024",
-                    operation: "encapsulate+decapsulate",
-                    key: "private",
-                    supported: matched ? "yes" : "no",
-                    roundtrip: matched ? "yes" : "no"
-                ))
-            } catch {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: describe(error),
-                    algorithm: "ML-KEM-1024",
-                    operation: "encapsulate+decapsulate",
-                    key: "private",
-                    supported: "no",
-                    roundtrip: "no"
-                ))
-            }
-        } catch {
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "no",
-                error: describe(error),
-                operation: "generate",
-                supported: "no"
-            ))
-        }
-    }
-}
-
-@available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLDSA65(_ rows: inout [Row]) {
-    let typeName = "SecureEnclave.MLDSA65"
-
-    for variant in ["default", "privateKeyUsage"] {
-        var accessControl: SecAccessControl?
-        if variant == "privateKeyUsage" {
-            let accessControlResult = makePrivateKeyUsageAccessControl()
-            guard let acl = accessControlResult.acl else {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "no",
-                    error: accessControlResult.error,
-                    operation: "generate",
-                    supported: "no"
-                ))
-                continue
-            }
-            accessControl = acl
-        }
-
-        do {
-            let key: SecureEnclave.MLDSA65.PrivateKey
-            if let accessControl = accessControl {
-                key = try SecureEnclave.MLDSA65.PrivateKey(
-                    accessControl: accessControl
-                )
-            } else {
-                key = try SecureEnclave.MLDSA65.PrivateKey()
-            }
-
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "yes",
-                operation: "generate",
-                supported: "yes"
-            ))
-
-            do {
-                let message = Data(repeating: 0x42, count: 32)
-                let signature: Data = try key.signature(for: message)
-                let valid = key.publicKey.isValidSignature(signature, for: message)
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: valid ? "" : "signature verification returned false",
-                    algorithm: "ML-DSA-65",
-                    operation: "sign+verify",
-                    key: "private",
-                    supported: valid ? "yes" : "no",
-                    roundtrip: valid ? "yes" : "no"
-                ))
-            } catch {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: describe(error),
-                    algorithm: "ML-DSA-65",
-                    operation: "sign+verify",
-                    key: "private",
-                    supported: "no",
-                    roundtrip: "no"
-                ))
-            }
-        } catch {
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "no",
-                error: describe(error),
-                operation: "generate",
-                supported: "no"
-            ))
-        }
-    }
-}
-
-@available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLDSA87(_ rows: inout [Row]) {
-    let typeName = "SecureEnclave.MLDSA87"
-
-    for variant in ["default", "privateKeyUsage"] {
-        var accessControl: SecAccessControl?
-        if variant == "privateKeyUsage" {
-            let accessControlResult = makePrivateKeyUsageAccessControl()
-            guard let acl = accessControlResult.acl else {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "no",
-                    error: accessControlResult.error,
-                    operation: "generate",
-                    supported: "no"
-                ))
-                continue
-            }
-            accessControl = acl
-        }
-
-        do {
-            let key: SecureEnclave.MLDSA87.PrivateKey
-            if let accessControl = accessControl {
-                key = try SecureEnclave.MLDSA87.PrivateKey(
-                    accessControl: accessControl
-                )
-            } else {
-                key = try SecureEnclave.MLDSA87.PrivateKey()
-            }
-
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "yes",
-                operation: "generate",
-                supported: "yes"
-            ))
-
-            do {
-                let message = Data(repeating: 0x42, count: 32)
-                let signature: Data = try key.signature(for: message)
-                let valid = key.publicKey.isValidSignature(signature, for: message)
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: valid ? "" : "signature verification returned false",
-                    algorithm: "ML-DSA-87",
-                    operation: "sign+verify",
-                    key: "private",
-                    supported: valid ? "yes" : "no",
-                    roundtrip: valid ? "yes" : "no"
-                ))
-            } catch {
-                rows.append(Row(
-                    api: "CryptoKit",
-                    type: typeName,
-                    accessControl: variant,
-                    created: "yes",
-                    error: describe(error),
-                    algorithm: "ML-DSA-87",
-                    operation: "sign+verify",
-                    key: "private",
-                    supported: "no",
-                    roundtrip: "no"
-                ))
-            }
-        } catch {
-            rows.append(Row(
-                api: "CryptoKit",
-                type: typeName,
-                accessControl: variant,
-                created: "no",
-                error: describe(error),
-                operation: "generate",
-                supported: "no"
-            ))
-        }
-    }
+        )
+    ]
 }
 #endif
 
@@ -1413,8 +1117,9 @@ func cryptoKitProbeRows(_ rows: inout [Row]) {
             return
         }
 
-        probeCryptoKitP256Signing(&rows)
-        probeCryptoKitP256KeyAgreement(&rows)
+        for probe in cryptoKitProbes() {
+            probeCryptoKitType(&rows, probe)
+        }
 
         #if compiler(>=6.2)
         if #available(
@@ -1426,10 +1131,9 @@ func cryptoKitProbeRows(_ rows: inout [Row]) {
             visionOS 26.0,
             *
         ) {
-            probeSecureEnclaveMLKEM768(&rows)
-            probeSecureEnclaveMLKEM1024(&rows)
-            probeSecureEnclaveMLDSA65(&rows)
-            probeSecureEnclaveMLDSA87(&rows)
+            for probe in postQuantumProbes() {
+                probeCryptoKitType(&rows, probe)
+            }
         } else {
             addPostQuantumUnavailableRows(&rows, reason: "OS older than 26.0")
         }
