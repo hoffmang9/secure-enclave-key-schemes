@@ -12,89 +12,24 @@ import CryptoKit
 // and its P256, MLKEM768/MLKEM1024, and MLDSA65/MLDSA87 child pages.
 
 struct Row {
-    var api: String
-    var type: String
-    var size: String
-    var accessControl: String
-    var created: String
-    var error: String
-    var algorithm: String
-    var operation: String
-    var key: String
-    var supported: String
-    var roundtrip: String
-
-    init(
-        api: String = "",
-        type: String = "",
-        size: String = "",
-        accessControl: String = "",
-        created: String = "",
-        error: String = "",
-        algorithm: String = "",
-        operation: String = "",
-        key: String = "",
-        supported: String = "",
-        roundtrip: String = ""
-    ) {
-        self.api = api
-        self.type = type
-        self.size = size
-        self.accessControl = accessControl
-        self.created = created
-        self.error = error
-        self.algorithm = algorithm
-        self.operation = operation
-        self.key = key
-        self.supported = supported
-        self.roundtrip = roundtrip
-    }
-}
-
-final class RowCollector {
-    var rows: [Row] = []
-
-    func add(
-        api: String,
-        type: String,
-        size: String = "",
-        accessControl: String = "",
-        created: String = "",
-        error: String = "",
-        algorithm: String = "",
-        operation: String = "",
-        key: String = "",
-        supported: String = "",
-        roundtrip: String = ""
-    ) {
-        rows.append(
-            Row(
-                api: api,
-                type: type,
-                size: size,
-                accessControl: accessControl,
-                created: created,
-                error: error,
-                algorithm: algorithm,
-                operation: operation,
-                key: key,
-                supported: supported,
-                roundtrip: roundtrip
-            )
-        )
-    }
+    var api = ""
+    var type = ""
+    var size = ""
+    var accessControl = ""
+    var created = ""
+    var error = ""
+    var algorithm = ""
+    var operation = ""
+    var key = ""
+    var supported = ""
+    var roundtrip = ""
 }
 
 struct KeyCandidate {
     let displayName: String
     let keyType: CFString
     let keySize: Int
-
-    var isEC: Bool {
-        return displayName == "ECSECPrimeRandom"
-            || displayName == "EC"
-            || displayName == "ECDSA(deprecated)"
-    }
+    let isEC: Bool
 }
 
 func takeError(_ error: Unmanaged<CFError>?) -> CFError? {
@@ -179,24 +114,24 @@ func makePrivateKeyUsageAccessControl() -> (acl: SecAccessControl?, error: Strin
 
 func allKeyCandidates() -> [KeyCandidate] {
     var candidates: [KeyCandidate] = [
-        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 192),
-        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 224),
-        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 256),
-        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 384),
-        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 521),
-        KeyCandidate(displayName: "EC", keyType: kSecAttrKeyTypeEC, keySize: 256),
-        KeyCandidate(displayName: "EC", keyType: kSecAttrKeyTypeEC, keySize: 384),
-        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 1024),
-        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 2048),
-        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 3072),
-        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 4096)
+        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 192, isEC: true),
+        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 224, isEC: true),
+        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 256, isEC: true),
+        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 384, isEC: true),
+        KeyCandidate(displayName: "ECSECPrimeRandom", keyType: kSecAttrKeyTypeECSECPrimeRandom, keySize: 521, isEC: true),
+        KeyCandidate(displayName: "EC", keyType: kSecAttrKeyTypeEC, keySize: 256, isEC: true),
+        KeyCandidate(displayName: "EC", keyType: kSecAttrKeyTypeEC, keySize: 384, isEC: true),
+        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 1024, isEC: false),
+        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 2048, isEC: false),
+        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 3072, isEC: false),
+        KeyCandidate(displayName: "RSA", keyType: kSecAttrKeyTypeRSA, keySize: 4096, isEC: false)
     ]
 
     #if os(macOS)
-    candidates.append(KeyCandidate(displayName: "ECDSA(deprecated)", keyType: kSecAttrKeyTypeECDSA, keySize: 256))
-    candidates.append(KeyCandidate(displayName: "ECDSA(deprecated)", keyType: kSecAttrKeyTypeECDSA, keySize: 384))
-    candidates.append(KeyCandidate(displayName: "DSA", keyType: kSecAttrKeyTypeDSA, keySize: 1024))
-    candidates.append(KeyCandidate(displayName: "DSA", keyType: kSecAttrKeyTypeDSA, keySize: 2048))
+    candidates.append(KeyCandidate(displayName: "ECDSA(deprecated)", keyType: kSecAttrKeyTypeECDSA, keySize: 256, isEC: true))
+    candidates.append(KeyCandidate(displayName: "ECDSA(deprecated)", keyType: kSecAttrKeyTypeECDSA, keySize: 384, isEC: true))
+    candidates.append(KeyCandidate(displayName: "DSA", keyType: kSecAttrKeyTypeDSA, keySize: 1024, isEC: false))
+    candidates.append(KeyCandidate(displayName: "DSA", keyType: kSecAttrKeyTypeDSA, keySize: 2048, isEC: false))
     #endif
 
     return candidates
@@ -657,11 +592,40 @@ func algorithmMatrixRows(
     return (rows, tested, supportedCount)
 }
 
-func probeSecKeyRows(_ collector: RowCollector) {
-    let variants = ["none", "privateKeyUsage"]
+enum AccessVariant: String {
+    case noAccessControl = "none"
+    case privateKeyUsage
+}
+
+func probeSecKeyRows(_ rows: inout [Row]) {
+    let variants: [AccessVariant] = [.noAccessControl, .privateKeyUsage]
 
     for candidate in allKeyCandidates() {
-        var createdKeys: [String: SecKey] = [:]
+        let base = Row(
+            api: "SecKey",
+            type: candidate.displayName,
+            size: String(candidate.keySize)
+        )
+
+        func makeRow(
+            _ variant: AccessVariant,
+            created: String = "",
+            error: String = "",
+            algorithm: String = "",
+            operation: String = "",
+            supported: String = ""
+        ) -> Row {
+            var row = base
+            row.accessControl = variant.rawValue
+            row.created = created
+            row.error = error
+            row.algorithm = algorithm
+            row.operation = operation
+            row.supported = supported
+            return row
+        }
+
+        var createdKeys: [AccessVariant: SecKey] = [:]
 
         for variant in variants {
             var attributes: [String: Any] = [
@@ -670,19 +634,16 @@ func probeSecKeyRows(_ collector: RowCollector) {
                 kSecAttrTokenID as String: kSecAttrTokenIDSecureEnclave
             ]
 
-            if variant == "privateKeyUsage" {
+            if variant == .privateKeyUsage {
                 let accessControlResult = makePrivateKeyUsageAccessControl()
                 guard let acl = accessControlResult.acl else {
-                    collector.add(
-                        api: "SecKey",
-                        type: candidate.displayName,
-                        size: String(candidate.keySize),
-                        accessControl: variant,
+                    rows.append(makeRow(
+                        variant,
                         created: "no",
                         error: accessControlResult.error,
                         operation: "create",
                         supported: "no"
-                    )
+                    ))
                     continue
                 }
                 attributes[kSecPrivateKeyAttrs as String] = [
@@ -696,30 +657,24 @@ func probeSecKeyRows(_ collector: RowCollector) {
                 &creationError
             ) {
                 createdKeys[variant] = privateKey
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+                rows.append(makeRow(
+                    variant,
                     created: "yes",
                     operation: "create",
                     supported: "yes"
-                )
+                ))
             } else {
                 var messageText = describe(takeError(creationError))
                 if messageText.isEmpty {
                     messageText = "key creation failed"
                 }
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+                rows.append(makeRow(
+                    variant,
                     created: "no",
                     error: messageText,
                     operation: "create",
                     supported: "no"
-                )
+                ))
             }
         }
 
@@ -735,82 +690,66 @@ func probeSecKeyRows(_ collector: RowCollector) {
                 if inSecureEnclave == false {
                     messageText = "secure enclave token id missing"
                 }
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+                rows.append(makeRow(
+                    variant,
                     created: "yes",
                     error: messageText,
                     operation: "attributes",
                     supported: inSecureEnclave ? "yes" : "no"
-                )
+                ))
             } else {
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+                rows.append(makeRow(
+                    variant,
                     created: "yes",
                     error: "SecKeyCopyAttributes returned nil",
                     operation: "attributes",
                     supported: "no"
-                )
+                ))
             }
 
             var representationError: Unmanaged<CFError>?
-            if let exported = SecKeyCopyExternalRepresentation(
+            if SecKeyCopyExternalRepresentation(
                 privateKey,
                 &representationError
-            ) {
-                _ = exported
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+            ) != nil {
+                rows.append(makeRow(
+                    variant,
                     created: "yes",
                     error: "EXPORTED (unexpected)",
                     operation: "externalRepresentation",
                     supported: "yes"
-                )
+                ))
             } else {
                 var messageText = describe(takeError(representationError))
                 if messageText.isEmpty {
                     messageText = "SecKeyCopyExternalRepresentation returned nil"
                 }
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+                rows.append(makeRow(
+                    variant,
                     created: "yes",
                     error: messageText,
                     operation: "externalRepresentation",
                     supported: "no"
-                )
+                ))
             }
         }
 
-        var matrixVariant: String?
-        if createdKeys["privateKeyUsage"] != nil {
-            matrixVariant = "privateKeyUsage"
-        } else if createdKeys["none"] != nil {
-            matrixVariant = "none"
+        var matrixVariant: AccessVariant?
+        if createdKeys[.privateKeyUsage] != nil {
+            matrixVariant = .privateKeyUsage
+        } else if createdKeys[.noAccessControl] != nil {
+            matrixVariant = .noAccessControl
         }
 
         if let variant = matrixVariant, let privateKey = createdKeys[variant] {
             guard let publicKey = SecKeyCopyPublicKey(privateKey) else {
-                collector.add(
-                    api: "SecKey",
-                    type: candidate.displayName,
-                    size: String(candidate.keySize),
-                    accessControl: variant,
+                rows.append(makeRow(
+                    variant,
                     created: "yes",
                     error: "SecKeyCopyPublicKey returned nil",
                     operation: "create",
                     supported: "no"
-                )
+                ))
                 continue
             }
 
@@ -818,21 +757,18 @@ func probeSecKeyRows(_ collector: RowCollector) {
                 privateKey: privateKey,
                 publicKey: publicKey,
                 candidate: candidate,
-                accessControl: variant
+                accessControl: variant.rawValue
             )
-            collector.rows.append(contentsOf: matrixResult.rows)
+            rows.append(contentsOf: matrixResult.rows)
 
-            collector.add(
-                api: "SecKey",
-                type: candidate.displayName,
-                size: String(candidate.keySize),
-                accessControl: variant,
+            rows.append(makeRow(
+                variant,
                 created: "yes",
                 error: "tested \(matrixResult.tested) pairs, \(matrixResult.supported) supported",
                 algorithm: "(matrix summary)",
                 operation: "matrix",
                 supported: matrixResult.supported > 0 ? "yes" : "no"
-            )
+            ))
         }
     }
 }
@@ -973,7 +909,7 @@ func summaryLines(rows: [Row]) -> [String] {
 #if canImport(CryptoKit)
 // CryptoKit docs: https://developer.apple.com/documentation/cryptokit/secureenclave/p256
 @available(macOS 10.15, iOS 13.0, *)
-func probeCryptoKitP256Signing(_ collector: RowCollector) {
+func probeCryptoKitP256Signing(_ rows: inout [Row]) {
     let typeName = "SecureEnclave.P256.Signing"
 
     for variant in ["default", "privateKeyUsage"] {
@@ -981,7 +917,7 @@ func probeCryptoKitP256Signing(_ collector: RowCollector) {
         if variant == "privateKeyUsage" {
             let accessControlResult = makePrivateKeyUsageAccessControl()
             guard let acl = accessControlResult.acl else {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -989,7 +925,7 @@ func probeCryptoKitP256Signing(_ collector: RowCollector) {
                     error: accessControlResult.error,
                     operation: "generate",
                     supported: "no"
-                )
+                ))
                 continue
             }
             accessControl = acl
@@ -1005,20 +941,20 @@ func probeCryptoKitP256Signing(_ collector: RowCollector) {
                 key = try SecureEnclave.P256.Signing.PrivateKey()
             }
 
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
                 supported: "yes"
-            )
+            ))
 
             do {
                 let message = Data(repeating: 0x42, count: 32)
                 let signature = try key.signature(for: message)
                 let valid = key.publicKey.isValidSignature(signature, for: message)
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1029,9 +965,9 @@ func probeCryptoKitP256Signing(_ collector: RowCollector) {
                     key: "private",
                     supported: valid ? "yes" : "no",
                     roundtrip: valid ? "yes" : "no"
-                )
+                ))
             } catch {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1042,10 +978,10 @@ func probeCryptoKitP256Signing(_ collector: RowCollector) {
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
-                )
+                ))
             }
         } catch {
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
@@ -1053,13 +989,13 @@ func probeCryptoKitP256Signing(_ collector: RowCollector) {
                 error: describe(error),
                 operation: "generate",
                 supported: "no"
-            )
+            ))
         }
     }
 }
 
 @available(macOS 10.15, iOS 13.0, *)
-func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
+func probeCryptoKitP256KeyAgreement(_ rows: inout [Row]) {
     let typeName = "SecureEnclave.P256.KeyAgreement"
 
     for variant in ["default", "privateKeyUsage"] {
@@ -1067,7 +1003,7 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
         if variant == "privateKeyUsage" {
             let accessControlResult = makePrivateKeyUsageAccessControl()
             guard let acl = accessControlResult.acl else {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1075,7 +1011,7 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
                     error: accessControlResult.error,
                     operation: "generate",
                     supported: "no"
-                )
+                ))
                 continue
             }
             accessControl = acl
@@ -1091,14 +1027,14 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
                 key = try SecureEnclave.P256.KeyAgreement.PrivateKey()
             }
 
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
                 supported: "yes"
-            )
+            ))
 
             do {
                 let softwareKey = P256.KeyAgreement.PrivateKey()
@@ -1111,7 +1047,7 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
                 let firstData = firstSecret.withUnsafeBytes { Data($0) }
                 let secondData = secondSecret.withUnsafeBytes { Data($0) }
                 let matched = firstData == secondData
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1122,9 +1058,9 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
                     key: "private",
                     supported: matched ? "yes" : "no",
                     roundtrip: matched ? "yes" : "no"
-                )
+                ))
             } catch {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1135,10 +1071,10 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
-                )
+                ))
             }
         } catch {
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
@@ -1146,12 +1082,12 @@ func probeCryptoKitP256KeyAgreement(_ collector: RowCollector) {
                 error: describe(error),
                 operation: "generate",
                 supported: "no"
-            )
+            ))
         }
     }
 }
 
-func addPostQuantumUnavailableRows(_ collector: RowCollector, reason: String) {
+func addPostQuantumUnavailableRows(_ rows: inout [Row], reason: String) {
     let types = [
         "SecureEnclave.MLKEM768",
         "SecureEnclave.MLKEM1024",
@@ -1160,21 +1096,21 @@ func addPostQuantumUnavailableRows(_ collector: RowCollector, reason: String) {
     ]
 
     for typeName in types {
-        collector.add(
+        rows.append(Row(
             api: "CryptoKit",
             type: typeName,
             created: "no",
             error: reason,
             operation: "generate",
             supported: "no"
-        )
+        ))
     }
 }
 
 #if compiler(>=6.2)
 // CryptoKit docs: https://developer.apple.com/documentation/cryptokit/secureenclave/mlkem768
 @available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
+func probeSecureEnclaveMLKEM768(_ rows: inout [Row]) {
     let typeName = "SecureEnclave.MLKEM768"
 
     for variant in ["default", "privateKeyUsage"] {
@@ -1182,7 +1118,7 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
         if variant == "privateKeyUsage" {
             let accessControlResult = makePrivateKeyUsageAccessControl()
             guard let acl = accessControlResult.acl else {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1190,7 +1126,7 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
                     error: accessControlResult.error,
                     operation: "generate",
                     supported: "no"
-                )
+                ))
                 continue
             }
             accessControl = acl
@@ -1206,14 +1142,14 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
                 key = try SecureEnclave.MLKEM768.PrivateKey.generate()
             }
 
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
                 supported: "yes"
-            )
+            ))
 
             do {
                 let result = try key.publicKey.encapsulate()
@@ -1221,7 +1157,7 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
                 let sharedData = result.sharedSecret.withUnsafeBytes { Data($0) }
                 let recoveredData = recovered.withUnsafeBytes { Data($0) }
                 let matched = sharedData == recoveredData
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1232,9 +1168,9 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
                     key: "private",
                     supported: matched ? "yes" : "no",
                     roundtrip: matched ? "yes" : "no"
-                )
+                ))
             } catch {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1245,10 +1181,10 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
-                )
+                ))
             }
         } catch {
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
@@ -1256,13 +1192,13 @@ func probeSecureEnclaveMLKEM768(_ collector: RowCollector) {
                 error: describe(error),
                 operation: "generate",
                 supported: "no"
-            )
+            ))
         }
     }
 }
 
 @available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
+func probeSecureEnclaveMLKEM1024(_ rows: inout [Row]) {
     let typeName = "SecureEnclave.MLKEM1024"
 
     for variant in ["default", "privateKeyUsage"] {
@@ -1270,7 +1206,7 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
         if variant == "privateKeyUsage" {
             let accessControlResult = makePrivateKeyUsageAccessControl()
             guard let acl = accessControlResult.acl else {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1278,7 +1214,7 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
                     error: accessControlResult.error,
                     operation: "generate",
                     supported: "no"
-                )
+                ))
                 continue
             }
             accessControl = acl
@@ -1294,14 +1230,14 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
                 key = try SecureEnclave.MLKEM1024.PrivateKey.generate()
             }
 
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
                 supported: "yes"
-            )
+            ))
 
             do {
                 let result = try key.publicKey.encapsulate()
@@ -1309,7 +1245,7 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
                 let sharedData = result.sharedSecret.withUnsafeBytes { Data($0) }
                 let recoveredData = recovered.withUnsafeBytes { Data($0) }
                 let matched = sharedData == recoveredData
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1320,9 +1256,9 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
                     key: "private",
                     supported: matched ? "yes" : "no",
                     roundtrip: matched ? "yes" : "no"
-                )
+                ))
             } catch {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1333,10 +1269,10 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
-                )
+                ))
             }
         } catch {
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
@@ -1344,13 +1280,13 @@ func probeSecureEnclaveMLKEM1024(_ collector: RowCollector) {
                 error: describe(error),
                 operation: "generate",
                 supported: "no"
-            )
+            ))
         }
     }
 }
 
 @available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
+func probeSecureEnclaveMLDSA65(_ rows: inout [Row]) {
     let typeName = "SecureEnclave.MLDSA65"
 
     for variant in ["default", "privateKeyUsage"] {
@@ -1358,7 +1294,7 @@ func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
         if variant == "privateKeyUsage" {
             let accessControlResult = makePrivateKeyUsageAccessControl()
             guard let acl = accessControlResult.acl else {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1366,7 +1302,7 @@ func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
                     error: accessControlResult.error,
                     operation: "generate",
                     supported: "no"
-                )
+                ))
                 continue
             }
             accessControl = acl
@@ -1382,20 +1318,20 @@ func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
                 key = try SecureEnclave.MLDSA65.PrivateKey()
             }
 
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
                 supported: "yes"
-            )
+            ))
 
             do {
                 let message = Data(repeating: 0x42, count: 32)
                 let signature: Data = try key.signature(for: message)
                 let valid = key.publicKey.isValidSignature(signature, for: message)
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1406,9 +1342,9 @@ func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
                     key: "private",
                     supported: valid ? "yes" : "no",
                     roundtrip: valid ? "yes" : "no"
-                )
+                ))
             } catch {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1419,10 +1355,10 @@ func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
-                )
+                ))
             }
         } catch {
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
@@ -1430,13 +1366,13 @@ func probeSecureEnclaveMLDSA65(_ collector: RowCollector) {
                 error: describe(error),
                 operation: "generate",
                 supported: "no"
-            )
+            ))
         }
     }
 }
 
 @available(macOS 26.0, iOS 26.0, macCatalyst 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
-func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
+func probeSecureEnclaveMLDSA87(_ rows: inout [Row]) {
     let typeName = "SecureEnclave.MLDSA87"
 
     for variant in ["default", "privateKeyUsage"] {
@@ -1444,7 +1380,7 @@ func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
         if variant == "privateKeyUsage" {
             let accessControlResult = makePrivateKeyUsageAccessControl()
             guard let acl = accessControlResult.acl else {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1452,7 +1388,7 @@ func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
                     error: accessControlResult.error,
                     operation: "generate",
                     supported: "no"
-                )
+                ))
                 continue
             }
             accessControl = acl
@@ -1468,20 +1404,20 @@ func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
                 key = try SecureEnclave.MLDSA87.PrivateKey()
             }
 
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
                 created: "yes",
                 operation: "generate",
                 supported: "yes"
-            )
+            ))
 
             do {
                 let message = Data(repeating: 0x42, count: 32)
                 let signature: Data = try key.signature(for: message)
                 let valid = key.publicKey.isValidSignature(signature, for: message)
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1492,9 +1428,9 @@ func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
                     key: "private",
                     supported: valid ? "yes" : "no",
                     roundtrip: valid ? "yes" : "no"
-                )
+                ))
             } catch {
-                collector.add(
+                rows.append(Row(
                     api: "CryptoKit",
                     type: typeName,
                     accessControl: variant,
@@ -1505,10 +1441,10 @@ func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
                     key: "private",
                     supported: "no",
                     roundtrip: "no"
-                )
+                ))
             }
         } catch {
-            collector.add(
+            rows.append(Row(
                 api: "CryptoKit",
                 type: typeName,
                 accessControl: variant,
@@ -1516,28 +1452,28 @@ func probeSecureEnclaveMLDSA87(_ collector: RowCollector) {
                 error: describe(error),
                 operation: "generate",
                 supported: "no"
-            )
+            ))
         }
     }
 }
 #endif
 
-func cryptoKitProbeRows(_ collector: RowCollector) {
+func cryptoKitProbeRows(_ rows: inout [Row]) {
     if #available(macOS 10.15, iOS 13.0, *) {
         let available = SecureEnclave.isAvailable
-        collector.add(
+        rows.append(Row(
             api: "CryptoKit",
             type: "SecureEnclave",
             operation: "isAvailable",
             supported: available ? "yes" : "no"
-        )
+        ))
 
         if available == false {
             return
         }
 
-        probeCryptoKitP256Signing(collector)
-        probeCryptoKitP256KeyAgreement(collector)
+        probeCryptoKitP256Signing(&rows)
+        probeCryptoKitP256KeyAgreement(&rows)
 
         #if compiler(>=6.2)
         if #available(
@@ -1549,47 +1485,47 @@ func cryptoKitProbeRows(_ collector: RowCollector) {
             visionOS 26.0,
             *
         ) {
-            probeSecureEnclaveMLKEM768(collector)
-            probeSecureEnclaveMLKEM1024(collector)
-            probeSecureEnclaveMLDSA65(collector)
-            probeSecureEnclaveMLDSA87(collector)
+            probeSecureEnclaveMLKEM768(&rows)
+            probeSecureEnclaveMLKEM1024(&rows)
+            probeSecureEnclaveMLDSA65(&rows)
+            probeSecureEnclaveMLDSA87(&rows)
         } else {
-            addPostQuantumUnavailableRows(collector, reason: "OS older than 26.0")
+            addPostQuantumUnavailableRows(&rows, reason: "OS older than 26.0")
         }
         #else
-        addPostQuantumUnavailableRows(collector, reason: "not compiled (compiler<6.2)")
+        addPostQuantumUnavailableRows(&rows, reason: "not compiled (compiler<6.2)")
         #endif
     } else {
-        collector.add(
+        rows.append(Row(
             api: "CryptoKit",
             type: "SecureEnclave",
             created: "no",
             error: "OS older than macOS 10.15 / iOS 13.0",
             operation: "isAvailable",
             supported: "no"
-        )
+        ))
     }
 }
 #endif
 
 func runSecureEnclaveProbe(tsv: Bool = false, includeUnsupported: Bool = false) -> String {
-    let collector = RowCollector()
+    var rows: [Row] = []
 
-    probeSecKeyRows(collector)
+    probeSecKeyRows(&rows)
 
     #if canImport(CryptoKit)
-    cryptoKitProbeRows(collector)
+    cryptoKitProbeRows(&rows)
     #endif
 
     var lines = reportHeader()
     lines.append(contentsOf: tableLines(
-        rows: collector.rows,
+        rows: rows,
         tsv: tsv,
         includeUnsupported: includeUnsupported
     ))
-    lines.append(contentsOf: summaryLines(rows: collector.rows))
+    lines.append(contentsOf: summaryLines(rows: rows))
 
-    let hasMissingEntitlement = collector.rows.contains { row in
+    let hasMissingEntitlement = rows.contains { row in
         row.error.contains("-34018")
     }
     if hasMissingEntitlement {
