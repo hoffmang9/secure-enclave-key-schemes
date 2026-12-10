@@ -125,7 +125,7 @@ Collect the output with `xcrun devicectl device copy from`, or from the Finder/X
 
 This is the app used for the MacBook Air completeness sweep.
 
-1. In `macos-sweep/project.yml`, replace `YOUR_TEAM_ID` with your team ID.
+1. In `macos-sweep/project.yml`, replace `YOUR_TEAM_ID` with your team ID. The bundle identifier is `com.example.sesweep` and can be changed in `project.yml`; the entitlements follow it automatically.
 2. Run `./build.sh`.
 3. Run the built app from a terminal so the output directory is where you expect:
 

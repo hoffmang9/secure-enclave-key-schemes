@@ -20,6 +20,6 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.seprobe
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sesweep
         CODE_SIGN_ENTITLEMENTS: Sweep/Sweep.entitlements
         ENABLE_APP_SANDBOX: NO
