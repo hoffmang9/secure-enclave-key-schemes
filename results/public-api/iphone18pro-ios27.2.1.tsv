@@ -1,0 +1,462 @@
+# Secure Enclave probe
+# Date: 2026-12-10T21:32:11Z
+# Machine: iPhone19,2
+# OS: Version 27.2.1 (Build 24B156)
+# Swift compiler: compiler>=6.2
+# CryptoKit SecureEnclave available: yes
+# Each SecKey candidate is tried with and without a privateKeyUsage access control; the access_control column shows which variant worked.
+api	type	size	access_control	created	error	algorithm	operation	key	supported	roundtrip_ok
+SecKey	ECSECPrimeRandom	192	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	ECSECPrimeRandom	192	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	ECSECPrimeRandom	224	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	ECSECPrimeRandom	224	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	ECSECPrimeRandom	256	none	yes			create		yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes			create		yes	
+SecKey	ECSECPrimeRandom	256	none	yes			attributes		yes	
+SecKey	ECSECPrimeRandom	256	none	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes			attributes		yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeCofactor	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeStandard	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureRFC4754	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureRFC4754	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	256	privateKeyUsage	yes	tested 870 pairs, 94 supported	(matrix summary)	matrix		yes	
+SecKey	ECSECPrimeRandom	384	none	yes			create		yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes			create		yes	
+SecKey	ECSECPrimeRandom	384	none	yes			attributes		yes	
+SecKey	ECSECPrimeRandom	384	none	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes			attributes		yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeCofactor	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeStandard	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureRFC4754	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureRFC4754	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	sign	private	yes	yes
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	verify	public	yes	
+SecKey	ECSECPrimeRandom	384	privateKeyUsage	yes	tested 870 pairs, 94 supported	(matrix summary)	matrix		yes	
+SecKey	ECSECPrimeRandom	521	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	ECSECPrimeRandom	521	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	EC	256	none	yes			create		yes	
+SecKey	EC	256	privateKeyUsage	yes			create		yes	
+SecKey	EC	256	none	yes			attributes		yes	
+SecKey	EC	256	none	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	EC	256	privateKeyUsage	yes			attributes		yes	
+SecKey	EC	256	privateKeyUsage	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeCofactor	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeStandard	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureRFC4754	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureRFC4754	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	sign	private	yes	yes
+SecKey	EC	256	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	verify	public	yes	
+SecKey	EC	256	privateKeyUsage	yes	tested 870 pairs, 94 supported	(matrix summary)	matrix		yes	
+SecKey	EC	384	none	yes			create		yes	
+SecKey	EC	384	privateKeyUsage	yes			create		yes	
+SecKey	EC	384	none	yes			attributes		yes	
+SecKey	EC	384	none	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	EC	384	privateKeyUsage	yes			attributes		yes	
+SecKey	EC	384	privateKeyUsage	yes	NSOSStatusErrorDomain:-4 The operation couldn’t be completed. (OSStatus error -4 - export not implemented		externalRepresentation		no	
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeCofactor	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeStandard	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdhKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA1	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA224	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA256	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA384	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestX962SHA512	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA1	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA224	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA256	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA384	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageX962SHA512	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureRFC4754	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureRFC4754	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		eciesEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA1	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA224	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA256	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA384	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureDigestRFC4754SHA512	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA1	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA224	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA256	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA384	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	sign	private	yes	yes
+SecKey	EC	384	privateKeyUsage	yes		ecdsaSignatureMessageRFC4754SHA512	verify	public	yes	
+SecKey	EC	384	privateKeyUsage	yes	tested 870 pairs, 94 supported	(matrix summary)	matrix		yes	
+SecKey	RSA	1024	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	1024	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	2048	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	2048	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	3072	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	3072	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	4096	none	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+SecKey	RSA	4096	privateKeyUsage	no	NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Failed to generate ke		create		no	
+CryptoKit	SecureEnclave						isAvailable		yes	
+CryptoKit	SecureEnclave.P256.Signing		default	yes			generate		yes	
+CryptoKit	SecureEnclave.P256.Signing		default	yes		ECDSA-P256	sign+verify	private	yes	yes
+CryptoKit	SecureEnclave.P256.Signing		privateKeyUsage	yes			generate		yes	
+CryptoKit	SecureEnclave.P256.Signing		privateKeyUsage	yes		ECDSA-P256	sign+verify	private	yes	yes
+CryptoKit	SecureEnclave.P256.KeyAgreement		default	yes			generate		yes	
+CryptoKit	SecureEnclave.P256.KeyAgreement		default	yes		ECDH-P256	keyAgreement	private	yes	yes
+CryptoKit	SecureEnclave.P256.KeyAgreement		privateKeyUsage	yes			generate		yes	
+CryptoKit	SecureEnclave.P256.KeyAgreement		privateKeyUsage	yes		ECDH-P256	keyAgreement	private	yes	yes
+CryptoKit	SecureEnclave.MLKEM768		default	yes			generate		yes	
+CryptoKit	SecureEnclave.MLKEM768		default	yes		ML-KEM-768	encapsulate+decapsulate	private	yes	yes
+CryptoKit	SecureEnclave.MLKEM768		privateKeyUsage	yes			generate		yes	
+CryptoKit	SecureEnclave.MLKEM768		privateKeyUsage	yes		ML-KEM-768	encapsulate+decapsulate	private	yes	yes
+CryptoKit	SecureEnclave.MLKEM1024		default	yes			generate		yes	
+CryptoKit	SecureEnclave.MLKEM1024		default	yes		ML-KEM-1024	encapsulate+decapsulate	private	yes	yes
+CryptoKit	SecureEnclave.MLKEM1024		privateKeyUsage	yes			generate		yes	
+CryptoKit	SecureEnclave.MLKEM1024		privateKeyUsage	yes		ML-KEM-1024	encapsulate+decapsulate	private	yes	yes
+CryptoKit	SecureEnclave.MLDSA65		default	yes			generate		yes	
+CryptoKit	SecureEnclave.MLDSA65		default	yes		ML-DSA-65	sign+verify	private	yes	yes
+CryptoKit	SecureEnclave.MLDSA65		privateKeyUsage	yes			generate		yes	
+CryptoKit	SecureEnclave.MLDSA65		privateKeyUsage	yes		ML-DSA-65	sign+verify	private	yes	yes
+CryptoKit	SecureEnclave.MLDSA87		default	yes			generate		yes	
+CryptoKit	SecureEnclave.MLDSA87		default	yes		ML-DSA-87	sign+verify	private	yes	yes
+CryptoKit	SecureEnclave.MLDSA87		privateKeyUsage	yes			generate		yes	
+CryptoKit	SecureEnclave.MLDSA87		privateKeyUsage	yes		ML-DSA-87	sign+verify	private	yes	yes
+# Summary
+# - SecKey ECSECPrimeRandom 256-bit
+# - SecKey ECSECPrimeRandom 384-bit
+# - SecKey EC 256-bit
+# - SecKey EC 384-bit
+# - CryptoKit SecureEnclave.P256.Signing
+# - CryptoKit SecureEnclave.P256.KeyAgreement
+# - CryptoKit SecureEnclave.MLKEM768
+# - CryptoKit SecureEnclave.MLKEM1024
+# - CryptoKit SecureEnclave.MLDSA65
+# - CryptoKit SecureEnclave.MLDSA87

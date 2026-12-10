@@ -1,0 +1,11 @@
+Ed25519-SE	signature_len=64	CryptoKit_software_verify=true
+X25519-SE	SE_x_softwarePeer == software_x_SEpub: true (len 32)
+CryptoKit(hidden) SecureEnclave.Curve25519.KeyAgreement init(dataRepresentation: SecKey toid)	size=32	pub_matches_SecKey=true shared_equal_with_software=true
+MLKEM768-SecKey-SE	software_encapsulate -> SE_decapsulate equal: true 
+MLKEM1024-SecKey-SE	software_encapsulate -> SE_decapsulate equal: true 
+MLDSA65-SecKey-SE	sig_len=3309 CryptoKit_software_verify=true
+MLDSA87-SecKey-SE	sig_len=4627 CryptoKit_software_verify=true
+ECSECPrimeRandomPKA-256-SE	CryptoKit_software_verify=true
+ECSECPrimeRandomPKA-384-SE	CryptoKit_software_verify=true
+CryptoKit(hidden) SecureEnclave.P384.KeyAgreement init(compactRepresentable:accessControl:)	size=32	pub_len=97 shared_equal_with_software_P384=true
+CryptoKit(hidden) SecureEnclave.P384.Signing init(compactRepresentable:accessControl:)	created (signing not exercised: no public protocol to call through)

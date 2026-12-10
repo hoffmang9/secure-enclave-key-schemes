@@ -1,0 +1,1187 @@
+type_value	size	algorithm	op	key	supported	roundtrip
+73	256	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes(self)
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+73	256	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	yes
+73	256	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionAKSSmartCard	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+73	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+73	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	verify-failed
+73	256	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	verify-failed
+73	256	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+73	256	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+73	256	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+73	256	(matrix)	99 algorithms x 7 ops checked			
+73	384	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes(self)
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+73	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+73	384	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	yes
+73	384	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionAKSSmartCard	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+73	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+73	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	verify-failed
+73	384	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	verify-failed
+73	384	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+73	384	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+73	384	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+73	384	(matrix)	99 algorithms x 7 ops checked			
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes(self)
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	yes
+2147483678	256	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA1:A
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483678	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA1:AE
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483678	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483678	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	verify-failed
+2147483678	256	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	verify-failed
+2147483678	256	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+2147483678	256	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+2147483678	256	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	256	(matrix)	99 algorithms x 7 ops checked			
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes(self)
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483678	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	yes
+2147483678	384	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA1:A
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483678	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA1:AE
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483678	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483678	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	verify-failed
+2147483678	384	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	verify-failed
+2147483678	384	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+2147483678	384	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+2147483678	384	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483678	384	(matrix)	99 algorithms x 7 ops checked			
+105	256	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	yes
+105	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	verify	public	yes	
+105	256	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	verify-failed
+105	256	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+105	256	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+105	256	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+105	256	(matrix)	99 algorithms x 7 ops checked			
+105	384	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+105	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+105	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+105	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	yes
+105	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	verify	public	yes	
+105	384	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	verify-failed
+105	384	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+105	384	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+105	384	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+105	384	(matrix)	99 algorithms x 7 ops checked			
+109	1024	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	1024	kSecKeyAlgorithmKEMKyber	encapsulate	public	yes	yes
+109	1024	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+109	1024	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+109	1024	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+109	1024	(matrix)	99 algorithms x 7 ops checked			
+109	768	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+109	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+109	768	kSecKeyAlgorithmKEMKyber	encapsulate	public	yes	yes
+109	768	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+109	768	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+109	768	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+109	768	(matrix)	99 algorithms x 7 ops checked			
+111	87	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	87	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	87	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+111	87	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	verify-failed
+111	87	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	87	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+111	87	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+111	87	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	yes
+111	87	kSecKeyAlgorithmMLDSASignatureMessage	verify	public	yes	
+111	87	(matrix)	99 algorithms x 7 ops checked			
+111	65	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+111	65	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+111	65	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - Wrong ECDSA X962 signature)
+111	65	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	verify-failed
+111	65	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+111	65	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+111	65	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+111	65	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	yes
+111	65	kSecKeyAlgorithmMLDSASignatureMessage	verify	public	yes	
+111	65	(matrix)	99 algorithms x 7 ops checked			
+110	1024	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	1024	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+110	1024	kSecKeyAlgorithmKEMMLKEM	encapsulate	public	yes	yes
+110	1024	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+110	1024	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+110	1024	(matrix)	99 algorithms x 7 ops checked			
+110	768	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+110	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+110	768	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+110	768	kSecKeyAlgorithmKEMMLKEM	encapsulate	public	yes	yes
+110	768	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+110	768	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+110	768	(matrix)	99 algorithms x 7 ops checked			
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA1:A
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483680	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA1:AE
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483680	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483680	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	384	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+2147483680	384	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+2147483680	384	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483680	384	(matrix)	99 algorithms x 7 ops checked			
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483680	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA1:A
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483680	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA1:AE
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483680	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483680	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483680	256	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+2147483680	256	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+2147483680	256	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483680	256	(matrix)	99 algorithms x 7 ops checked			
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA1:A
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483679	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA1:AE
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483679	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483679	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	384	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+2147483679	384	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+2147483679	384	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483679	384	(matrix)	99 algorithms x 7 ops checked			
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+2147483679	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmECDSASignatureRFC4754	verify	public	yes	
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA1:A
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA224
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA256
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA384
+2147483679	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDHC:KDFX963:SHA512
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA1:AE
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA224:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA256:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA384:
+2147483679	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - algid:encrypt:ECIES:ECDH:KDFX963:SHA512:
+2147483679	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+2147483679	256	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+2147483679	256	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+2147483679	256	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+2147483679	256	(matrix)	99 algorithms x 7 ops checked			
+106	256	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes(self)
+106	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmECIESEncryptionAKSSmartCard	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	yes
+106	256	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+106	256	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	256	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+106	256	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+106	256	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	256	(matrix)	99 algorithms x 7 ops checked			
+106	384	kSecKeyAlgorithmECDHKeyExchangeCofactor	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA1	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA224	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA256	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA384	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeCofactorX963SHA512	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeStandard	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA1	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA224	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA256	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA384	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDHKeyExchangeStandardX963SHA512	keyExchange	private	yes	yes(self)
+106	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestRFC4754SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestX962	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA1	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA224	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA384	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureDigestX962SHA512	sign	private	yes	no NSOSStatusErrorDomain:-50 The operation couldn’t be completed. (OSStatus error -50 - bad digest size for signing with algorithm algid:sig
+106	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageRFC4754SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA1	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA224	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA384	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureMessageX962SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECDSASignatureRFC4754	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmECIESEncryptionAKSSmartCard	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA224AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA256AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA384AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorVariableIVX963SHA512AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA1AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA224AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA256AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA384AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionCofactorX963SHA512AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA224AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA256AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA384AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardVariableIVX963SHA512AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA1AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA224AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA256AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA384AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	encrypt	public	yes	decrypt-failed CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	kSecKeyAlgorithmECIESEncryptionStandardX963SHA512AESGCM	decrypt	private	yes	
+106	384	kSecKeyAlgorithmEdDSASignatureMessageCurve25519SHA512	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmEdDSASignatureMessageCurve448SHAKE256	sign	private	yes	no CryptoTokenKit:-1 The operation couldn’t be completed. (CryptoTokenKit error -1.)
+106	384	kSecKeyAlgorithmKEMKyber	decapsulate	private	yes	
+106	384	kSecKeyAlgorithmKEMMLKEM	decapsulate	private	yes	
+106	384	kSecKeyAlgorithmMLDSASignatureMessage	sign	private	yes	no CryptoTokenKit:-3 The operation couldn’t be completed. (CryptoTokenKit error -3.)
+106	384	(matrix)	99 algorithms x 7 ops checked			

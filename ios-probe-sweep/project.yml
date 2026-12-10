@@ -1,0 +1,34 @@
+name: SEProbe
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    OTHER_SWIFT_FLAGS: "-DSE_PROBE_LIBRARY"
+    DEVELOPMENT_TEAM: YOUR_TEAM_ID
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  SEProbe:
+    type: application
+    platform: iOS
+    sources: [App, Resources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.seprobe
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: SEProbe
+  SEProbeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests, App/probe.swift]
+    dependencies:
+      - target: SEProbe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.seprobe.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SEProbe.app/SEProbe"
+        BUNDLE_LOADER: "$(TEST_HOST)"
