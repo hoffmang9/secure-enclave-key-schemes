@@ -21,13 +21,14 @@ func autoRunSweep(update: @escaping @MainActor (String) -> Void, finish: @escapi
     UIApplication.shared.isIdleTimerDisabled = true
     DispatchQueue.global(qos: .userInitiated).async {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let docsOut = SweepOutput(dir: docs)
         let md = runSecureEnclaveProbe()
         let tsv = runSecureEnclaveProbe(tsv: true, includeUnsupported: false)
         let tsvAll = runSecureEnclaveProbe(tsv: true, includeUnsupported: true)
-        try? md.write(to: docs.appendingPathComponent("report.md"), atomically: true, encoding: .utf8)
-        try? tsv.write(to: docs.appendingPathComponent("report.tsv"), atomically: true, encoding: .utf8)
-        try? tsvAll.write(to: docs.appendingPathComponent("report-all.tsv"), atomically: true, encoding: .utf8)
-        try? "done".write(to: docs.appendingPathComponent("done.txt"), atomically: true, encoding: .utf8)
+        docsOut.writeText("report.md", md)
+        docsOut.writeText("report.tsv", tsv)
+        docsOut.writeText("report-all.tsv", tsvAll)
+        docsOut.writeText("done.txt", "done")
         DispatchQueue.main.async { update(md + "\n\n[sweep running...]") }
         let out = SweepOutput(dir: docs.appendingPathComponent("sweep"))
         let t0 = Date()
@@ -36,7 +37,7 @@ func autoRunSweep(update: @escaping @MainActor (String) -> Void, finish: @escapi
         runObjCScan(out)
         runCrossChecks(out)
         runSymbolCheck(out)
-        try? "done in \(Int(Date().timeIntervalSince(t0)))s".write(to: docs.appendingPathComponent("sweep-done.txt"), atomically: true, encoding: .utf8)
+        docsOut.writeText("sweep-done.txt", "done in \(Int(Date().timeIntervalSince(t0)))s")
         DispatchQueue.main.async {
             update(md + "\n\n[sweep done]")
             finish()

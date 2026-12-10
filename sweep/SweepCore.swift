@@ -10,14 +10,25 @@ struct SweepOutput {
     let dir: URL
     init(dir: URL) {
         self.dir = dir
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        do {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        } catch {
+            FileHandle.standardError.write(Data("sweep: cannot create \(dir.path): \(error)\n".utf8))
+        }
     }
     func write(_ name: String, _ lines: [String]) {
-        try? (lines.joined(separator: "\n") + "\n").write(to: dir.appendingPathComponent(name), atomically: true, encoding: .utf8)
+        writeText(name, lines.joined(separator: "\n") + "\n")
+    }
+    func writeText(_ name: String, _ text: String) {
+        do {
+            try text.write(to: dir.appendingPathComponent(name), atomically: true, encoding: .utf8)
+        } catch {
+            FileHandle.standardError.write(Data("sweep: cannot write \(name): \(error)\n".utf8))
+        }
     }
 }
 func resourceLines(_ name: String) -> [String] {
-    guard let p = Bundle.main.path(forResource: name, ofType: "txt"), let s = try? String(contentsOfFile: p, encoding: .utf8) else { return [] }
+    guard let p = Bundle.main.path(forResource: name, ofType: "txt"), let s = try? String(contentsOfFile: p, encoding: .utf8) else { fatalError("sweep: missing bundled resource \(name).txt") }
     return s.split(separator: "\n").map(String.init)
 }
 func clean(_ s: String) -> String {
@@ -248,17 +259,38 @@ func runObjCScan(_ out: SweepOutput) {
     }
     out.write("objc-classes.txt", ol)
 }
+// The three @_silgen_name declarations below call Swift initializers of
+// CryptoKit types. Each shim writes its result indirectly into a
+// caller-provided Big (256 bytes), which dhX25519/dhP384 read back with
+// raw.load(as:); so each hidden type is resolved and size-checked before
+// its shim is called.
 struct Big { var a: (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64,
                      UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) = (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0) }
+let p384KAType = "9CryptoKit13SecureEnclaveO4P384O12KeyAgreementO07PrivateF0V"
 @_silgen_name("$s9CryptoKit13SecureEnclaveO4P384O12KeyAgreementO07PrivateF0V20compactRepresentable13accessControl21authenticationContextAISb_So09SecAccessL3RefaSo9LAContextCSgtKcfC")
 func _p384KAInit(_ c: Bool, _ ac: __owned SecAccessControl, _ ctx: __owned LAContext?) throws -> Big
+let p384SigType = "9CryptoKit13SecureEnclaveO4P384O7SigningO10PrivateKeyV"
 @_silgen_name("$s9CryptoKit13SecureEnclaveO4P384O7SigningO10PrivateKeyV20compactRepresentable13accessControl21authenticationContextAISb_So09SecAccessL3RefaSo9LAContextCSgtKcfC")
 func _p384SigInit(_ c: Bool, _ ac: __owned SecAccessControl, _ ctx: __owned LAContext?) throws -> Big
+let x25519KAType = "9CryptoKit13SecureEnclaveO10Curve25519O12KeyAgreementO07PrivateF0V"
 @_silgen_name("$s9CryptoKit13SecureEnclaveO10Curve25519O12KeyAgreementO07PrivateF0V18dataRepresentation21authenticationContextAI10Foundation4DataV_So9LAContextCSgtKcfC")
 func _x25519KAFromData(_ d: __owned Data, _ ctx: __owned LAContext?) throws -> Big
 
+struct HiddenTypeSkipped: Error { let reason: String }
+func layoutSize(of type: Any.Type) -> Int {
+    func size<T>(_ t: T.Type) -> Int { MemoryLayout<T>.size }
+    return _openExistential(type, do: size)
+}
+/// Resolves a hidden type by mangled name and checks that it fits the shim result buffer.
+func hiddenType<T>(_ mangledName: String, as _: T.Type) throws -> T {
+    guard let type = _typeByName(mangledName) else { throw HiddenTypeSkipped(reason: "skipped: type not found") }
+    let size = layoutSize(of: type)
+    guard size <= MemoryLayout<Big>.size else { throw HiddenTypeSkipped(reason: "skipped: size=\(size) exceeds \(MemoryLayout<Big>.size)") }
+    guard let typed = type as? T else { throw HiddenTypeSkipped(reason: "skipped: not a key agreement type") }
+    return typed
+}
+
 extension DiffieHellmanKeyAgreement {
-    static var _size: Int { MemoryLayout<Self>.size }
     static func _x(_ raw: UnsafeRawPointer, _ sw: Curve25519.KeyAgreement.PrivateKey, _ praw: Data) throws -> String { try dhX25519(Self.self, raw, sw, praw) }
     static func _p(_ raw: UnsafeRawPointer, _ sw: P384.KeyAgreement.PrivateKey) throws -> String { try dhP384(Self.self, raw, sw) }
 }
@@ -278,6 +310,8 @@ func dhP384<T: DiffieHellmanKeyAgreement>(_ t: T.Type, _ raw: UnsafeRawPointer, 
     let s2 = try sw.sharedSecretFromKeyAgreement(with: cpub)
     return "pub_len=\(cpub.x963Representation.count) shared_equal_with_software_P384=\(s1.withUnsafeBytes{Data($0)} == s2.withUnsafeBytes{Data($0)})"
 }
+// SPI attribute holding the Secure Enclave token object blob
+let secKeyTokenObjectIDAttribute = "toid"
 func runCrossChecks(_ out: SweepOutput) {
     var xl: [String] = []
     func rec(_ s: String) { xl.append(s); print(s) }
@@ -304,15 +338,17 @@ func runCrossChecks(_ out: SweepOutput) {
         } else { rec("X25519-SE\tfailed \(errStr(e))") }
         // hidden CryptoKit SecureEnclave.Curve25519.KeyAgreement from the SecKey's token blob
         let attrs = SecKeyCopyAttributes(k) as? [String: Any] ?? [:]
-        if let blob = attrs["toid"] as? Data {
+        if let blob = attrs[secKeyTokenObjectIDAttribute] as? Data {
             do {
+                let t = try hiddenType(x25519KAType, as: (any DiffieHellmanKeyAgreement.Type).self)
                 var b = try _x25519KAFromData(blob, nil)
-                let tName = "9CryptoKit13SecureEnclaveO10Curve25519O12KeyAgreementO07PrivateF0V"
-                if let t = _typeByName(tName) as? any DiffieHellmanKeyAgreement.Type {
-                    let r = try withUnsafeBytes(of: &b) { p in try t._x(p.baseAddress!, sw, praw) }
-                    rec("CryptoKit(hidden) SecureEnclave.Curve25519.KeyAgreement init(dataRepresentation: SecKey toid)\tsize=\(t._size)\t\(r)")
-                }
-            } catch { rec("CryptoKit(hidden) SecureEnclave.Curve25519.KeyAgreement init(dataRepresentation:)\tthrew \(clean(String(describing: error)))") }
+                let r = try withUnsafeBytes(of: &b) { p in try t._x(p.baseAddress!, sw, praw) }
+                rec("CryptoKit(hidden) SecureEnclave.Curve25519.KeyAgreement init(dataRepresentation: SecKey toid)\tsize=\(layoutSize(of: t))\t\(r)")
+            } catch let skip as HiddenTypeSkipped {
+                rec("CryptoKit(hidden) SecureEnclave.Curve25519.KeyAgreement\t\(skip.reason)")
+            } catch {
+                rec("CryptoKit(hidden) SecureEnclave.Curve25519.KeyAgreement init(dataRepresentation:)\tthrew \(clean(String(describing: error)))")
+            }
         } else { rec("X25519-SE\tno toid attribute; keys: \(attrs.keys.sorted())") }
     }
     // ML-KEM SE (110) vs software encapsulation; ML-DSA SE (111) vs software verify
@@ -326,11 +362,7 @@ func runCrossChecks(_ out: SweepOutput) {
             return (r.sharedSecret.withUnsafeBytes { Data($0) }, r.encapsulated)
         }),
     ]
-    kemLoop: do {
-        guard let dec = decapFn else {
-            for (_, label, _) in kemCases { rec("\(label)-SecKey-SE\tspi-missing") }
-            break kemLoop
-        }
+    if let dec = decapFn {
         for (sz, label, encapsulate) in kemCases {
             if case let (k?, _) = makeKey(type: "110", size: sz, usage: true), let pub = SecKeyCopyPublicKey(k), let praw = SecKeyCopyExternalRepresentation(pub, nil) as Data? {
                 do {
@@ -342,6 +374,8 @@ func runCrossChecks(_ out: SweepOutput) {
                 } catch { rec("\(label)-SecKey-SE\tsoftware side threw \(error)") }
             }
         }
+    } else {
+        for (_, label, _) in kemCases { rec("\(label)-SecKey-SE\tspi-missing") }
     }
     let mldsaCases: [(sz: String, label: String, verify: (Data, Data, Data) -> Bool)] = [
         ("65", "MLDSA65", { praw, sig, msg in (try? MLDSA65.PublicKey(rawRepresentation: praw).isValidSignature(sig, for: msg)) ?? false }),
@@ -379,16 +413,25 @@ func runCrossChecks(_ out: SweepOutput) {
     }
     // hidden CryptoKit SecureEnclave.P384
     do {
+        let t = try hiddenType(p384KAType, as: (any DiffieHellmanKeyAgreement.Type).self)
         var b = try _p384KAInit(true, ac, nil)
-        let t = _typeByName("9CryptoKit13SecureEnclaveO4P384O12KeyAgreementO07PrivateF0V") as! any DiffieHellmanKeyAgreement.Type
         let sw = P384.KeyAgreement.PrivateKey()
         let r = try withUnsafeBytes(of: &b) { p in try t._p(p.baseAddress!, sw) }
-        rec("CryptoKit(hidden) SecureEnclave.P384.KeyAgreement init(compactRepresentable:accessControl:)\tsize=\(t._size)\t\(r)")
-    } catch { rec("CryptoKit(hidden) SecureEnclave.P384.KeyAgreement\tthrew \(clean(String(describing: error)))") }
+        rec("CryptoKit(hidden) SecureEnclave.P384.KeyAgreement init(compactRepresentable:accessControl:)\tsize=\(layoutSize(of: t))\t\(r)")
+    } catch let skip as HiddenTypeSkipped {
+        rec("CryptoKit(hidden) SecureEnclave.P384.KeyAgreement\t\(skip.reason)")
+    } catch {
+        rec("CryptoKit(hidden) SecureEnclave.P384.KeyAgreement\tthrew \(clean(String(describing: error)))")
+    }
     do {
+        _ = try hiddenType(p384SigType, as: Any.Type.self)
         _ = try _p384SigInit(true, ac, nil)
         rec("CryptoKit(hidden) SecureEnclave.P384.Signing init(compactRepresentable:accessControl:)\tcreated (signing not exercised: no public protocol to call through)")
-    } catch { rec("CryptoKit(hidden) SecureEnclave.P384.Signing\tthrew \(clean(String(describing: error)))") }
+    } catch let skip as HiddenTypeSkipped {
+        rec("CryptoKit(hidden) SecureEnclave.P384.Signing\t\(skip.reason)")
+    } catch {
+        rec("CryptoKit(hidden) SecureEnclave.P384.Signing\tthrew \(clean(String(describing: error)))")
+    }
     out.write("cross-checks.txt", xl)
 }
 
