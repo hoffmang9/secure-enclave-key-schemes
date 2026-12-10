@@ -18,6 +18,7 @@ targets:
       - App
       - Resources
       - ../probe/probe.swift
+      - ../probe/ios/ProbeView.swift
       - ../sweep/SweepCore.swift
       - path: ../sweep/const-names.txt
         buildPhase: resources
@@ -29,7 +30,7 @@ targets:
   SEProbeTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests]
+    sources: [../probe/ios/SEProbeTests.swift]
     dependencies:
       - target: SEProbe
     settings:

@@ -41,7 +41,10 @@
 ├── probe/                    Public-API probe
 │   ├── probe.swift           The shared probe library
 │   ├── main.swift            Command-line entry point
-│   └── ios/                  SwiftUI wrapper and XCTest for iOS
+│   └── ios/                  Shared SwiftUI view, app entry and XCTest for iOS
+│       ├── ProbeView.swift   Shared ContentView with the Run probe button
+│       ├── SEProbeApp.swift  App entry point
+│       └── SEProbeTests.swift
 ├── sweep/                    Shared completeness sweep core
 │   ├── SweepCore.swift       Shared implementation used by both apps
 │   └── const-names.txt       Constant names, bundled by both apps
@@ -50,7 +53,6 @@
 │   ├── project.yml
 │   ├── build.sh
 │   ├── App/                  SEProbeApp.swift
-│   ├── Tests/
 │   └── Resources/            Export lists for the sweep
 ├── macos-sweep/              macOS completeness sweep app (XcodeGen)
 │   ├── project.yml
@@ -87,19 +89,19 @@ A plain command-line run is unsigned and can fail with `-34018`. If it does, bui
 1. In Xcode, create a **macOS > App** project (SwiftUI) named `SEProbe`.
 2. In **Signing & Capabilities**, select your development team and leave automatic signing on.
 3. Add `probe/probe.swift` to the app target.
-4. Replace the template app and content-view files with `probe/ios/SEProbeApp.swift`.
+4. Replace the template app and content-view files with `probe/ios/ProbeView.swift` and `probe/ios/SEProbeApp.swift`.
 5. Run on **My Mac**, click **Run probe**, then copy the report.
 
 ### Public-API probe on iPhone (`probe/`)
 
 1. Create an Xcode iOS SwiftUI app with your development team and automatic signing (a development-signed build).
-2. Add `probe/probe.swift` and `probe/ios/SEProbeApp.swift` to the app.
+2. Add `probe/probe.swift`, `probe/ios/ProbeView.swift` and `probe/ios/SEProbeApp.swift` to the app.
 3. Connect the phone by cable, unlock it, and trust the computer.
 4. Turn on **Settings › Privacy & Security › Developer Mode**, and restart the phone if iOS asks.
 5. Run the app on the device, then tap **Run probe** and copy the report.
 6. If iOS shows **"Unable to Verify App"** when launching the development build, restart the phone and try again.
 
-For the test variant, add a unit-test bundle with `probe/probe.swift` and `probe/ios/SEProbeTests.swift`. The test attaches its TSV output as `se-probe-output.tsv`.
+For the test variant, add a unit-test bundle hosted by the SEProbe app, containing only `probe/ios/SEProbeTests.swift`. The test attaches its TSV output as `se-probe-output.tsv`.
 
 ### iOS probe + completeness sweep (`ios-probe-sweep/`)
 

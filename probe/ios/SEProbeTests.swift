@@ -1,6 +1,6 @@
-// Add probe.swift to the test target membership, or to both the app and test
-// targets when the tests are hosted by the app. The simplest setup is to add
-// probe.swift to BOTH targets.
+// This unit-test bundle must be hosted by an app target named SEProbe that
+// contains probe/probe.swift. The probe source is not compiled into the test
+// target itself, so keep it only in the app.
 
 import XCTest
 
