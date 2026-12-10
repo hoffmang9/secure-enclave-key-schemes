@@ -1,5 +1,7 @@
-// App entry point for a hand-made app target. Add this file together with
-// probe/probe.swift and probe/ios/ProbeView.swift to the target.
+// App entry point for a hand-made app target. Add this file to the app
+// target together with probe/probe.swift, row.swift, seckey.swift,
+// cryptokit.swift and probe/ios/ProbeView.swift (not main.swift). The app
+// must be named SEProbe.
 
 import SwiftUI
 

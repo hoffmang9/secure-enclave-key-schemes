@@ -18,6 +18,9 @@ targets:
       - App
       - Resources
       - ../probe/probe.swift
+      - ../probe/row.swift
+      - ../probe/seckey.swift
+      - ../probe/cryptokit.swift
       - ../probe/ios/ProbeView.swift
       - ../sweep/SweepCore.swift
       - path: ../sweep/const-names.txt

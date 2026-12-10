@@ -1,6 +1,7 @@
 // This unit-test bundle must be hosted by an app target named SEProbe that
-// contains probe/probe.swift. The probe source is not compiled into the test
-// target itself, so keep it only in the app.
+// contains probe/probe.swift, row.swift, seckey.swift and cryptokit.swift.
+// The probe sources are not compiled into the test target itself, so keep
+// them only in the app.
 
 import XCTest
 
