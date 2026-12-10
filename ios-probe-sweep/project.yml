@@ -7,7 +7,6 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: minimal
-    OTHER_SWIFT_FLAGS: "-DSE_PROBE_LIBRARY"
     DEVELOPMENT_TEAM: YOUR_TEAM_ID
     CODE_SIGN_STYLE: Automatic
     GENERATE_INFOPLIST_FILE: YES
@@ -15,7 +14,7 @@ targets:
   SEProbe:
     type: application
     platform: iOS
-    sources: [App, Resources]
+    sources: [App, Resources, ../probe/probe.swift]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.seprobe
@@ -24,7 +23,7 @@ targets:
   SEProbeTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests, App/probe.swift]
+    sources: [Tests]
     dependencies:
       - target: SEProbe
     settings:

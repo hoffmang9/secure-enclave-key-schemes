@@ -4,6 +4,8 @@
 
 import XCTest
 
+@testable import SEProbe
+
 final class SEProbeTests: XCTestCase {
     func testRunProbe() {
         let output = runSecureEnclaveProbe(tsv: true, includeUnsupported: false)

@@ -39,13 +39,14 @@
 ├── NOTICE                    Copyright notice
 ├── CONTRIBUTING.md           How to contribute results and code
 ├── probe/                    Public-API probe
-│   ├── probe.swift           The probe (macOS command-line runner included)
+│   ├── probe.swift           The shared probe library
+│   ├── main.swift            Command-line entry point
 │   └── ios/                  SwiftUI wrapper and XCTest for iOS
 ├── ios-probe-sweep/          iOS app (XcodeGen) that runs the probe, then the
 │                          completeness sweep, on launch
 │   ├── project.yml
 │   ├── build.sh
-│   ├── App/                  probe.swift, Sweep.swift, SEProbeApp.swift
+│   ├── App/                  Sweep.swift, SEProbeApp.swift
 │   ├── Tests/
 │   └── Resources/            Constant names and export lists for the sweep
 ├── macos-sweep/              macOS completeness sweep app (XcodeGen)
@@ -58,8 +59,6 @@
     ├── sweep-macbookair/     Completeness sweep output from the MacBook Air
     └── sweep-iphone18pro/    Completeness sweep output from the iPhone 18 Pro
 ```
-
-`ios-probe-sweep/App/probe.swift` is `probe/probe.swift` without the command-line entry point at the end, so it builds as part of the iOS app.
 
 ## Requirements
 
@@ -75,16 +74,17 @@
 From `probe/`:
 
 ```sh
-swift probe.swift                 # Markdown report
-swift probe.swift --tsv > out.tsv # TSV output
-swift probe.swift --all           # include unsupported algorithm-matrix rows
+swiftc -O probe.swift main.swift -o se-probe
+./se-probe                  # Markdown report
+./se-probe --tsv > out.tsv  # TSV output
+./se-probe --all            # include unsupported algorithm-matrix rows
 ```
 
-A plain `swift probe.swift` run is unsigned and can fail with `-34018`. If it does, build the probe in a signed macOS app target:
+A plain command-line run is unsigned and can fail with `-34018`. If it does, build the probe in a signed macOS app target:
 
 1. In Xcode, create a **macOS > App** project (SwiftUI) named `SEProbe`.
 2. In **Signing & Capabilities**, select your development team and leave automatic signing on.
-3. Add `probe/probe.swift` to the app target, and add `-DSE_PROBE_LIBRARY` to **Other Swift Flags**.
+3. Add `probe/probe.swift` to the app target.
 4. Replace the template app and content-view files with `probe/ios/SEProbeApp.swift`.
 5. Run on **My Mac**, click **Run probe**, then copy the report.
 
@@ -270,7 +270,7 @@ If the size is omitted, these defaults apply:
 **Signing requirements:**
 
 - Everything must run from a **signed app with entitlements** (application identifier plus keychain access groups).
-- Error **`-34018`** (`errSecMissingEntitlement`) means the process lacks the entitlement. An unsigned `swift probe.swift` run can hit this.
+- Error **`-34018`** (`errSecMissingEntitlement`) means the process lacks the entitlement. An unsigned command-line run can hit this.
 - The **Simulator has no Secure Enclave**, so use a physical device.
 
 **What can't be ruled out:**

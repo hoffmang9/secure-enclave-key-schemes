@@ -44,4 +44,4 @@ jobs:
             CODE_SIGNING_ALLOWED=NO build
 
       - name: Compile public-API probe with swiftc
-        run: swiftc -O probe/probe.swift -o "$RUNNER_TEMP/se-probe"
+        run: swiftc -O probe/probe.swift probe/main.swift -o "$RUNNER_TEMP/se-probe"

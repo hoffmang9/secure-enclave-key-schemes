@@ -1,6 +1,5 @@
-// Add probe.swift to the same target as this app. It contains
-// runSecureEnclaveProbe(); its top-level macOS command-line code is excluded
-// on iOS by #if os(macOS).
+// This app uses the shared probe/probe.swift, which is a library file with no
+// entry point. The command-line entry point lives in probe/main.swift.
 
 import Foundation
 import SwiftUI

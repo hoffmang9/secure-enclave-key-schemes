@@ -1598,11 +1598,3 @@ func runSecureEnclaveProbe(tsv: Bool = false, includeUnsupported: Bool = false) 
 
     return lines.joined(separator: "\n")
 }
-
-#if os(macOS) && !SE_PROBE_LIBRARY
-let arguments = CommandLine.arguments
-let tsvRequested = arguments.contains("--tsv")
-let allRequested = arguments.contains("--all")
-print(runSecureEnclaveProbe(tsv: tsvRequested, includeUnsupported: allRequested))
-exit(0)
-#endif
