@@ -59,7 +59,7 @@
     └── sweep-iphone18pro/    Completeness sweep output from the iPhone 18 Pro
 ```
 
-`ios-probe-sweep/App/probe.swift` is the same file as `probe/probe.swift`. The iOS app defines `-DSE_PROBE_LIBRARY`, which leaves out the probe's command-line entry point.
+`ios-probe-sweep/App/probe.swift` is `probe/probe.swift` without the command-line entry point at the end, so it builds as part of the iOS app.
 
 ## Requirements
 
