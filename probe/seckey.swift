@@ -499,10 +499,7 @@ func probeSecKeyRows(_ rows: inout [Row]) {
                     supported: "yes"
                 ))
             } else {
-                var messageText = describe(creationError?.takeRetainedValue())
-                if messageText.isEmpty {
-                    messageText = "key creation failed"
-                }
+                let messageText = describe(creationError?.takeRetainedValue(), orElse: "key creation failed")
                 rows.append(makeRow(
                     variant,
                     created: "no",
@@ -555,10 +552,7 @@ func probeSecKeyRows(_ rows: inout [Row]) {
                     supported: "yes"
                 ))
             } else {
-                var messageText = describe(representationError?.takeRetainedValue())
-                if messageText.isEmpty {
-                    messageText = "SecKeyCopyExternalRepresentation returned nil"
-                }
+                let messageText = describe(representationError?.takeRetainedValue(), orElse: "SecKeyCopyExternalRepresentation returned nil")
                 rows.append(makeRow(
                     variant,
                     created: "yes",

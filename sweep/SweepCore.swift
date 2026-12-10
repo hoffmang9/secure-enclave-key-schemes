@@ -31,6 +31,7 @@ func resourceLines(_ name: String) -> [String] {
     guard let p = Bundle.main.path(forResource: name, ofType: "txt"), let s = try? String(contentsOfFile: p, encoding: .utf8) else { fatalError("sweep: missing bundled resource \(name).txt") }
     return s.split(separator: "\n").map(String.init)
 }
+// Intentionally differs from the probe's cleanedText: truncates to 140 characters, does not trim, and does not touch carriage returns, so the existing sweep output stays unchanged.
 func clean(_ s: String) -> String {
     String(s.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\t", with: " ").prefix(140))
 }

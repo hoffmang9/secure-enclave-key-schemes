@@ -83,11 +83,7 @@ func makePrivateKeyUsageAccessControl() -> (acl: SecAccessControl?, error: Strin
         .privateKeyUsage,
         &accessControlError
     ) else {
-        let message = describe(accessControlError?.takeRetainedValue())
-        return (
-            nil,
-            message.isEmpty ? "SecAccessControlCreateWithFlags returned nil" : message
-        )
+        return (nil, describe(accessControlError?.takeRetainedValue(), orElse: "SecAccessControlCreateWithFlags returned nil"))
     }
     return (acl, "")
 }
