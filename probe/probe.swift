@@ -32,6 +32,17 @@ struct KeyCandidate {
     let isEC: Bool
 }
 
+struct Outcome {
+    var result: String
+    var error: String = ""
+}
+
+struct SoftwarePeer {
+    var privateKey: SecKey?
+    var publicKey: SecKey?
+    var error = ""
+}
+
 func takeError(_ error: Unmanaged<CFError>?) -> CFError? {
     return error?.takeRetainedValue()
 }
@@ -69,6 +80,11 @@ func describe(_ error: CFError?) -> String {
 
 func describe(_ error: Error) -> String {
     return cleanedText(String(describing: error))
+}
+
+func describe(_ error: CFError?, orElse fallback: String) -> String {
+    let message = describe(error)
+    return message.isEmpty ? fallback : message
 }
 
 func cfData(_ data: Data) -> CFData {
@@ -261,31 +277,176 @@ func keyExchangeParameters(for algorithmName: String) -> [String: Any] {
     return parameters
 }
 
-func markRoundtrip(
-    rows: inout [Row],
-    algorithm: String,
-    operation: String,
-    key: String,
-    result: String,
-    error: String = ""
-) {
-    var foundIndex: Int?
-    for (index, row) in rows.enumerated() {
-        if row.algorithm == algorithm && row.operation == operation && row.key == key {
-            foundIndex = index
-            break
-        }
+func signRoundtrip(
+    privateKey: SecKey,
+    publicKey: SecKey,
+    algorithmName: String,
+    algorithm: SecKeyAlgorithm
+) -> Outcome? {
+    let signSupported = SecKeyIsAlgorithmSupported(privateKey, .sign, algorithm)
+    let verifySupported = SecKeyIsAlgorithmSupported(publicKey, .verify, algorithm)
+    guard signSupported && verifySupported else {
+        return nil
     }
-
-    guard let index = foundIndex, index >= 0, index < rows.count else {
-        return
+    if algorithmName.contains("Raw") {
+        return Outcome(result: "skipped")
     }
-
-    rows[index].roundtrip = result
-    if error.isEmpty == false {
-        rows[index].error = error
+    let message = signatureInput(for: algorithmName)
+    var signatureError: Unmanaged<CFError>?
+    guard let signature = SecKeyCreateSignature(
+        privateKey,
+        algorithm,
+        cfData(message),
+        &signatureError
+    ) else {
+        let messageText = describe(takeError(signatureError), orElse: "signature creation failed")
+        return Outcome(result: "no", error: messageText)
     }
+    var verifyError: Unmanaged<CFError>?
+    let verified = SecKeyVerifySignature(
+        publicKey,
+        algorithm,
+        cfData(message),
+        signature,
+        &verifyError
+    )
+    if verified {
+        return Outcome(result: "yes")
+    }
+    let messageText = describe(takeError(verifyError), orElse: "verify returned false")
+    return Outcome(result: "no", error: messageText)
 }
+
+func encryptRoundtrip(
+    privateKey: SecKey,
+    publicKey: SecKey,
+    algorithmName: String,
+    algorithm: SecKeyAlgorithm
+) -> Outcome? {
+    let encryptSupported = SecKeyIsAlgorithmSupported(publicKey, .encrypt, algorithm)
+    let decryptSupported = SecKeyIsAlgorithmSupported(privateKey, .decrypt, algorithm)
+    guard encryptSupported && decryptSupported else {
+        return nil
+    }
+    if algorithmName.contains("Raw") {
+        return Outcome(result: "skipped")
+    }
+    let plaintext = Data(repeating: 0x41, count: 16)
+    var encryptionError: Unmanaged<CFError>?
+    guard let ciphertext = SecKeyCreateEncryptedData(
+        publicKey,
+        algorithm,
+        cfData(plaintext),
+        &encryptionError
+    ) else {
+        let messageText = describe(takeError(encryptionError), orElse: "encryption failed")
+        return Outcome(result: "no", error: messageText)
+    }
+    var decryptionError: Unmanaged<CFError>?
+    guard let decrypted = SecKeyCreateDecryptedData(
+        privateKey,
+        algorithm,
+        ciphertext,
+        &decryptionError
+    ) else {
+        let messageText = describe(takeError(decryptionError), orElse: "decryption failed")
+        return Outcome(result: "no", error: messageText)
+    }
+    let matched = (decrypted as Data) == plaintext
+    return Outcome(
+        result: matched ? "yes" : "no",
+        error: matched ? "" : "decrypted data differs from plaintext"
+    )
+}
+
+func keyExchangeRoundtrip(
+    privateKey: SecKey,
+    publicKey: SecKey,
+    isEC: Bool,
+    algorithmName: String,
+    algorithm: SecKeyAlgorithm,
+    software: SoftwarePeer
+) -> Outcome? {
+    let keyExchangeSupported = SecKeyIsAlgorithmSupported(
+        privateKey,
+        .keyExchange,
+        algorithm
+    )
+    guard keyExchangeSupported else {
+        return nil
+    }
+    if isEC == false {
+        return Outcome(result: "skipped")
+    }
+    guard let softwarePrivate = software.privateKey,
+          let softwarePublic = software.publicKey else {
+        let messageText = software.error.isEmpty
+            ? "software key unavailable"
+            : software.error
+        return Outcome(result: "no", error: messageText)
+    }
+    let parameters = keyExchangeParameters(for: algorithmName)
+    var firstError: Unmanaged<CFError>?
+    let firstSecret = SecKeyCopyKeyExchangeResult(
+        privateKey,
+        algorithm,
+        softwarePublic,
+        parameters as CFDictionary,
+        &firstError
+    )
+    var secondError: Unmanaged<CFError>?
+    let secondSecret = SecKeyCopyKeyExchangeResult(
+        softwarePrivate,
+        algorithm,
+        publicKey,
+        parameters as CFDictionary,
+        &secondError
+    )
+
+    guard let firstSecret = firstSecret, let secondSecret = secondSecret else {
+        var messageText = describe(takeError(firstError))
+        if messageText.isEmpty {
+            messageText = describe(takeError(secondError), orElse: "key exchange failed")
+        }
+        return Outcome(result: "no", error: messageText)
+    }
+
+    let matched = (firstSecret as Data) == (secondSecret as Data)
+    return Outcome(
+        result: matched ? "yes" : "no",
+        error: matched ? "" : "shared secrets differ"
+    )
+}
+
+func makeSoftwarePeer(for candidate: KeyCandidate) -> SoftwarePeer {
+    var peer = SoftwarePeer()
+    guard candidate.isEC else {
+        return peer
+    }
+
+    var softwareKeyError: Unmanaged<CFError>?
+    let softwareAttributes: [String: Any] = [
+        kSecAttrKeyType as String: candidate.keyType,
+        kSecAttrKeySizeInBits as String: candidate.keySize
+    ]
+    let softwarePrivateKey = SecKeyCreateRandomKey(
+        softwareAttributes as CFDictionary,
+        &softwareKeyError
+    )
+    if let softwarePrivate = softwarePrivateKey {
+        peer.privateKey = softwarePrivate
+        peer.publicKey = SecKeyCopyPublicKey(softwarePrivate)
+        if peer.publicKey == nil {
+            peer.error = "software public key unavailable"
+        }
+    } else {
+        let message = describe(takeError(softwareKeyError), orElse: "software key generation failed")
+        peer.error = message
+    }
+    return peer
+}
+
+enum KeyRole: String { case `private`, `public` }
 
 func algorithmMatrixRows(
     privateKey: SecKey,
@@ -293,298 +454,78 @@ func algorithmMatrixRows(
     candidate: KeyCandidate,
     accessControl: String
 ) -> (rows: [Row], tested: Int, supported: Int) {
-    let operations: [(name: String, operation: SecKeyOperationType)] = [
-        ("sign", .sign),
-        ("verify", .verify),
-        ("encrypt", .encrypt),
-        ("decrypt", .decrypt),
-        ("keyExchange", .keyExchange)
-    ]
-    let keyEntries: [(name: String, key: SecKey)] = [
-        ("private", privateKey),
-        ("public", publicKey)
+    let keyEntries: [(name: KeyRole, key: SecKey)] = [
+        (.private, privateKey),
+        (.public, publicKey)
     ]
     let algorithms = allSecKeyAlgorithms()
+    let software = makeSoftwarePeer(for: candidate)
 
     var rows: [Row] = []
     var tested = 0
     var supportedCount = 0
 
     for algorithm in algorithms {
+        let algorithmName = algorithm.0
+        let secKeyAlgorithm = algorithm.1
+
+        let operations: [(name: String, operation: SecKeyOperationType, roundtripKey: KeyRole?, outcome: Outcome?)] = [
+            ("sign", .sign, .private, signRoundtrip(
+                privateKey: privateKey,
+                publicKey: publicKey,
+                algorithmName: algorithmName,
+                algorithm: secKeyAlgorithm
+            )),
+            ("verify", .verify, nil, nil),
+            ("encrypt", .encrypt, .public, encryptRoundtrip(
+                privateKey: privateKey,
+                publicKey: publicKey,
+                algorithmName: algorithmName,
+                algorithm: secKeyAlgorithm
+            )),
+            ("decrypt", .decrypt, nil, nil),
+            ("keyExchange", .keyExchange, .private, keyExchangeRoundtrip(
+                privateKey: privateKey,
+                publicKey: publicKey,
+                isEC: candidate.isEC,
+                algorithmName: algorithmName,
+                algorithm: secKeyAlgorithm,
+                software: software
+            ))
+        ]
+
         for operation in operations {
             for keyEntry in keyEntries {
                 let isSupported = SecKeyIsAlgorithmSupported(
                     keyEntry.key,
                     operation.operation,
-                    algorithm.1
+                    secKeyAlgorithm
                 )
                 if isSupported {
                     supportedCount += 1
                 }
                 tested += 1
-                rows.append(
-                    Row(
-                        api: "SecKey",
-                        type: candidate.displayName,
-                        size: String(candidate.keySize),
-                        accessControl: accessControl,
-                        created: "yes",
-                        error: "",
-                        algorithm: algorithm.0,
-                        operation: operation.name,
-                        key: keyEntry.name,
-                        supported: isSupported ? "yes" : "no",
-                        roundtrip: ""
-                    )
-                )
-            }
-        }
-    }
-
-    var softwarePrivateKey: SecKey?
-    var softwarePublicKey: SecKey?
-    var softwareError = ""
-
-    if candidate.isEC {
-        var softwareKeyError: Unmanaged<CFError>?
-        let softwareAttributes: [String: Any] = [
-            kSecAttrKeyType as String: candidate.keyType,
-            kSecAttrKeySizeInBits as String: candidate.keySize
-        ]
-        softwarePrivateKey = SecKeyCreateRandomKey(
-            softwareAttributes as CFDictionary,
-            &softwareKeyError
-        )
-        if softwarePrivateKey == nil {
-            let message = describe(takeError(softwareKeyError))
-            softwareError = message.isEmpty ? "software key generation failed" : message
-        } else if let softwarePrivate = softwarePrivateKey {
-            softwarePublicKey = SecKeyCopyPublicKey(softwarePrivate)
-            if softwarePublicKey == nil {
-                softwareError = "software public key unavailable"
-            }
-        }
-    }
-
-    for algorithm in algorithms {
-        let algorithmName = algorithm.0
-        let secKeyAlgorithm = algorithm.1
-
-        let signSupported = SecKeyIsAlgorithmSupported(privateKey, .sign, secKeyAlgorithm)
-        let verifySupported = SecKeyIsAlgorithmSupported(publicKey, .verify, secKeyAlgorithm)
-        if signSupported && verifySupported {
-            if algorithmName.contains("Raw") {
-                markRoundtrip(
-                    rows: &rows,
+                var row = Row(
+                    api: "SecKey",
+                    type: candidate.displayName,
+                    size: String(candidate.keySize),
+                    accessControl: accessControl,
+                    created: "yes",
+                    error: "",
                     algorithm: algorithmName,
-                    operation: "sign",
-                    key: "private",
-                    result: "skipped"
+                    operation: operation.name,
+                    key: keyEntry.name.rawValue,
+                    supported: isSupported ? "yes" : "no",
+                    roundtrip: ""
                 )
-            } else {
-                let message = signatureInput(for: algorithmName)
-                var signatureError: Unmanaged<CFError>?
-                if let signature = SecKeyCreateSignature(
-                    privateKey,
-                    secKeyAlgorithm,
-                    cfData(message),
-                    &signatureError
-                ) {
-                    var verifyError: Unmanaged<CFError>?
-                    let verified = SecKeyVerifySignature(
-                        publicKey,
-                        secKeyAlgorithm,
-                        cfData(message),
-                        signature,
-                        &verifyError
-                    )
-                    if verified {
-                        markRoundtrip(
-                            rows: &rows,
-                            algorithm: algorithmName,
-                            operation: "sign",
-                            key: "private",
-                            result: "yes"
-                        )
-                    } else {
-                        var messageText = describe(takeError(verifyError))
-                        if messageText.isEmpty {
-                            messageText = "verify returned false"
-                        }
-                        markRoundtrip(
-                            rows: &rows,
-                            algorithm: algorithmName,
-                            operation: "sign",
-                            key: "private",
-                            result: "no",
-                            error: messageText
-                        )
+
+                if keyEntry.name == operation.roundtripKey, let outcome = operation.outcome {
+                    row.roundtrip = outcome.result
+                    if outcome.error.isEmpty == false {
+                        row.error = outcome.error
                     }
-                } else {
-                    var messageText = describe(takeError(signatureError))
-                    if messageText.isEmpty {
-                        messageText = "signature creation failed"
-                    }
-                    markRoundtrip(
-                        rows: &rows,
-                        algorithm: algorithmName,
-                        operation: "sign",
-                        key: "private",
-                        result: "no",
-                        error: messageText
-                    )
                 }
-            }
-        }
-
-        let encryptSupported = SecKeyIsAlgorithmSupported(publicKey, .encrypt, secKeyAlgorithm)
-        let decryptSupported = SecKeyIsAlgorithmSupported(privateKey, .decrypt, secKeyAlgorithm)
-        if encryptSupported && decryptSupported {
-            if algorithmName.contains("Raw") {
-                markRoundtrip(
-                    rows: &rows,
-                    algorithm: algorithmName,
-                    operation: "encrypt",
-                    key: "public",
-                    result: "skipped"
-                )
-            } else {
-                let plaintext = Data(repeating: 0x41, count: 16)
-                var encryptionError: Unmanaged<CFError>?
-                if let ciphertext = SecKeyCreateEncryptedData(
-                    publicKey,
-                    secKeyAlgorithm,
-                    cfData(plaintext),
-                    &encryptionError
-                ) {
-                    var decryptionError: Unmanaged<CFError>?
-                    if let decrypted = SecKeyCreateDecryptedData(
-                        privateKey,
-                        secKeyAlgorithm,
-                        ciphertext,
-                        &decryptionError
-                    ) {
-                        let matched = (decrypted as Data) == plaintext
-                        var messageText = ""
-                        if matched == false {
-                            messageText = "decrypted data differs from plaintext"
-                        }
-                        markRoundtrip(
-                            rows: &rows,
-                            algorithm: algorithmName,
-                            operation: "encrypt",
-                            key: "public",
-                            result: matched ? "yes" : "no",
-                            error: messageText
-                        )
-                    } else {
-                        var messageText = describe(takeError(decryptionError))
-                        if messageText.isEmpty {
-                            messageText = "decryption failed"
-                        }
-                        markRoundtrip(
-                            rows: &rows,
-                            algorithm: algorithmName,
-                            operation: "encrypt",
-                            key: "public",
-                            result: "no",
-                            error: messageText
-                        )
-                    }
-                } else {
-                    var messageText = describe(takeError(encryptionError))
-                    if messageText.isEmpty {
-                        messageText = "encryption failed"
-                    }
-                    markRoundtrip(
-                        rows: &rows,
-                        algorithm: algorithmName,
-                        operation: "encrypt",
-                        key: "public",
-                        result: "no",
-                        error: messageText
-                    )
-                }
-            }
-        }
-
-        let keyExchangeSupported = SecKeyIsAlgorithmSupported(
-            privateKey,
-            .keyExchange,
-            secKeyAlgorithm
-        )
-        if keyExchangeSupported {
-            if candidate.isEC == false {
-                markRoundtrip(
-                    rows: &rows,
-                    algorithm: algorithmName,
-                    operation: "keyExchange",
-                    key: "private",
-                    result: "skipped"
-                )
-            } else if let softwarePrivate = softwarePrivateKey,
-                      let softwarePublic = softwarePublicKey {
-                let parameters = keyExchangeParameters(for: algorithmName)
-                var firstError: Unmanaged<CFError>?
-                let firstSecret = SecKeyCopyKeyExchangeResult(
-                    privateKey,
-                    secKeyAlgorithm,
-                    softwarePublic,
-                    parameters as CFDictionary,
-                    &firstError
-                )
-                var secondError: Unmanaged<CFError>?
-                let secondSecret = SecKeyCopyKeyExchangeResult(
-                    softwarePrivate,
-                    secKeyAlgorithm,
-                    publicKey,
-                    parameters as CFDictionary,
-                    &secondError
-                )
-
-                if let firstSecret = firstSecret, let secondSecret = secondSecret {
-                    let matched = (firstSecret as Data) == (secondSecret as Data)
-                    var messageText = ""
-                    if matched == false {
-                        messageText = "shared secrets differ"
-                    }
-                    markRoundtrip(
-                        rows: &rows,
-                        algorithm: algorithmName,
-                        operation: "keyExchange",
-                        key: "private",
-                        result: matched ? "yes" : "no",
-                        error: messageText
-                    )
-                } else {
-                    var messageText = describe(takeError(firstError))
-                    if messageText.isEmpty {
-                        messageText = describe(takeError(secondError))
-                    }
-                    if messageText.isEmpty {
-                        messageText = "key exchange failed"
-                    }
-                    markRoundtrip(
-                        rows: &rows,
-                        algorithm: algorithmName,
-                        operation: "keyExchange",
-                        key: "private",
-                        result: "no",
-                        error: messageText
-                    )
-                }
-            } else {
-                let messageText = softwareError.isEmpty
-                    ? "software key unavailable"
-                    : softwareError
-                markRoundtrip(
-                    rows: &rows,
-                    algorithm: algorithmName,
-                    operation: "keyExchange",
-                    key: "private",
-                    result: "no",
-                    error: messageText
-                )
+                rows.append(row)
             }
         }
     }
