@@ -14,7 +14,13 @@ targets:
   SEProbe:
     type: application
     platform: iOS
-    sources: [App, Resources, ../probe/probe.swift]
+    sources:
+      - App
+      - Resources
+      - ../probe/probe.swift
+      - ../sweep/SweepCore.swift
+      - path: ../sweep/const-names.txt
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.seprobe

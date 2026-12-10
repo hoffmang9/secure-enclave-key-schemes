@@ -5,14 +5,20 @@ import Security
 import CryptoKit
 import LocalAuthentication
 import ObjectiveC
-import UIKit
-nonisolated(unsafe) var outDir: URL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("sweep")
+
+struct SweepOutput {
+    let dir: URL
+    init(dir: URL) {
+        self.dir = dir
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    }
+    func write(_ name: String, _ lines: [String]) {
+        try? (lines.joined(separator: "\n") + "\n").write(to: dir.appendingPathComponent(name), atomically: true, encoding: .utf8)
+    }
+}
 func resourceLines(_ name: String) -> [String] {
     guard let p = Bundle.main.path(forResource: name, ofType: "txt"), let s = try? String(contentsOfFile: p, encoding: .utf8) else { return [] }
     return s.split(separator: "\n").map(String.init)
-}
-func write(_ name: String, _ lines: [String]) {
-    try? (lines.joined(separator: "\n") + "\n").write(to: outDir.appendingPathComponent(name), atomically: true, encoding: .utf8)
 }
 func clean(_ s: String) -> String {
     String(s.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\t", with: " ").prefix(140))
@@ -53,169 +59,174 @@ typealias EncapFn = @convention(c) (SecKey, CFString, UnsafeMutablePointer<Unman
 typealias DecapFn = @convention(c) (SecKey, CFString, CFData, UnsafeMutablePointer<Unmanaged<CFError>?>) -> Unmanaged<CFData>?
 let encapFn = dlsym(RTLD_DEFAULT_, "SecKeyCreateEncapsulatedKey").map { unsafeBitCast($0, to: EncapFn.self) }
 let decapFn = dlsym(RTLD_DEFAULT_, "SecKeyCreateDecapsulatedKey").map { unsafeBitCast($0, to: DecapFn.self) }
-func runSweepPart1() {
-try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 
-// ---------- 1. constants ----------
-let names = resourceLines("const-names")
-var constLines = ["name\tvalue"]
-var keyTypeConsts: [(String, String)] = []
-var sizeConsts: [(String, CFTypeRef)] = []
-var algConsts: [(String, SecKeyAlgorithm)] = []
-for n in names {
-    let v = sym(n)
-    constLines.append("\(n)\t\(desc(v))")
-    guard let v = v else { continue }
-    if n.hasPrefix("kSecAttrKeyType"), CFGetTypeID(v) == CFStringGetTypeID() { keyTypeConsts.append((n, v as! String)) }
-    if n.hasPrefix("kSecAttrKeySize") { sizeConsts.append((n, v)) }
-    if n.hasPrefix("kSecKeyAlgorithm"), CFGetTypeID(v) == CFStringGetTypeID() { algConsts.append((n, SecKeyAlgorithm(rawValue: v as! CFString))) }
+struct SweepConstants {
+    var keyTypeConsts: [(String, String)]
+    var sizeConsts: [(String, CFTypeRef)]
+    var algConsts: [(String, SecKeyAlgorithm)]
 }
-write("constants.tsv", constLines)
 
-if true {
-// ---------- 2. key-type sweep ----------
-var candidates: [(String, String)] = []  // (label, value)
-var seen = Set<String>()
-func addCand(_ l: String, _ v: String) { if !seen.contains(v) { seen.insert(v); candidates.append((l, v)) } }
-for (n, v) in keyTypeConsts { addCand(n, v) }
-for s in ["Ed25519","ed25519","X25519","x25519","Curve25519","curve25519","Ed448","X448","Curve448","secp256k1","secp256r1","secp384r1","secp521r1","prime256v1","P256","P-256","P384","P-384","P521","P-521","EC","ECDSA","ECDH","RSA","brainpoolP256r1","brainpoolP384r1","SM2","MLKEM","ML-KEM","MLKEM768","ML-KEM-768","MLKEM1024","MLDSA","ML-DSA","MLDSA65","ML-DSA-65","MLDSA87","Kyber","Kyber768","Dilithium","XWing","X-Wing","SLHDSA","SLH-DSA","HybridSig","PKA","pka","ecP256","ecP384","pkaP256","pkaP384","curve25519Wrap","kyber768","kyber1024","attestation","sym","AES"] { addCand("guess", s) }
-for i in 0...200 { addCand("num", String(i)) }
-for i in [1000, 1024, 2048] + Array(2147483640...2147483710) { addCand("num", String(i)) }
-
-var baseSizes: [(String, Any?)] = [("omit", nil)]
-for s in [0, 1, 128, 160, 192, 224, 255, 256, 320, 384, 448, 456, 512, 521, 768, 1024, 2048, 3072, 4096] { baseSizes.append((String(s), s)) }
-for (n, v) in sizeConsts where n != "kSecAttrKeySizeInBits" { baseSizes.append((n + "=" + desc(v), v)) }
-
-var lines = ["label\ttype_value\tsize\tacl\tcreated\terror"]
-var created: [(String, String, String, Any?)] = []
-for (l, v) in candidates {
-    for (sl, s) in baseSizes {
-        let (k, e) = makeKey(type: v, size: s, usage: true)
-        lines.append("\(l)\t\(v)\t\(sl)\tprivateKeyUsage\t\(k != nil ? "yes" : "no")\t\(e)")
-        if k != nil { created.append((l, v, sl, s)) }
+func runConstants(_ out: SweepOutput) -> SweepConstants {
+    // ---------- 1. constants ----------
+    let names = resourceLines("const-names")
+    var constLines = ["name\tvalue"]
+    var keyTypeConsts: [(String, String)] = []
+    var sizeConsts: [(String, CFTypeRef)] = []
+    var algConsts: [(String, SecKeyAlgorithm)] = []
+    for n in names {
+        let v = sym(n)
+        constLines.append("\(n)\t\(desc(v))")
+        guard let v = v else { continue }
+        if n.hasPrefix("kSecAttrKeyType"), CFGetTypeID(v) == CFStringGetTypeID() { keyTypeConsts.append((n, v as! String)) }
+        if n.hasPrefix("kSecAttrKeySize") { sizeConsts.append((n, v)) }
+        if n.hasPrefix("kSecKeyAlgorithm"), CFGetTypeID(v) == CFStringGetTypeID() { algConsts.append((n, SecKeyAlgorithm(rawValue: v as! CFString))) }
     }
+    out.write("constants.tsv", constLines)
+    return SweepConstants(keyTypeConsts: keyTypeConsts, sizeConsts: sizeConsts, algConsts: algConsts)
 }
-write("keytype-sweep.tsv", lines)
 
-// error histogram per type
-var hist: [String: [String: Int]] = [:]
-for line in lines.dropFirst() {
-    let c = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
-    let key = c[1]; let e = c[4] == "yes" ? "CREATED" : String(c[5].prefix(60))
-    hist[key, default: [:]][e, default: 0] += 1
-}
-var hl = ["type_value\toutcome\tcount"]
-for (k, v) in hist.sorted(by: { $0.key < $1.key }) { for (e, n) in v.sorted(by: { $0.key < $1.key }) { hl.append("\(k)\t\(e)\t\(n)") } }
-write("keytype-histogram.tsv", hl)
+func runKeyTypeAndSizeSweep(_ out: SweepOutput, _ c: SweepConstants) {
+    // ---------- 2. key-type sweep ----------
+    var candidates: [(String, String)] = []  // (label, value)
+    var seen = Set<String>()
+    func addCand(_ l: String, _ v: String) { if !seen.contains(v) { seen.insert(v); candidates.append((l, v)) } }
+    for (n, v) in c.keyTypeConsts { addCand(n, v) }
+    for s in ["Ed25519","ed25519","X25519","x25519","Curve25519","curve25519","Ed448","X448","Curve448","secp256k1","secp256r1","secp384r1","secp521r1","prime256v1","P256","P-256","P384","P-384","P521","P-521","EC","ECDSA","ECDH","RSA","brainpoolP256r1","brainpoolP384r1","SM2","MLKEM","ML-KEM","MLKEM768","ML-KEM-768","MLKEM1024","MLDSA","ML-DSA","MLDSA65","ML-DSA-65","MLDSA87","Kyber","Kyber768","Dilithium","XWing","X-Wing","SLHDSA","SLH-DSA","HybridSig","PKA","pka","ecP256","ecP384","pkaP256","pkaP384","curve25519Wrap","kyber768","kyber1024","attestation","sym","AES"] { addCand("guess", s) }
+    for i in 0...200 { addCand("num", String(i)) }
+    for i in [1000, 1024, 2048] + Array(2147483640...2147483710) { addCand("num", String(i)) }
 
-// ---------- 3. size sweep 1...1024 (plus 1025...4096 coarse) for every type that created ----------
-let createdTypes = Array(Set(created.map { $0.1 })).sorted()
-var sl = ["type_value\tsize\tacl\tcreated\terror"]
-for t in createdTypes {
-    for acl in [true, false] {
-        for s in Array(1...1024) + [1056, 1088, 1152, 1280, 1536, 2048, 3072, 4096, 8192] {
-            let (k, e) = makeKey(type: t, size: s, usage: acl)
-            sl.append("\(t)\t\(s)\t\(acl ? "privateKeyUsage" : "none")\t\(k != nil ? "yes" : "no")\t\(k == nil ? e : "")")
+    var baseSizes: [(String, Any?)] = [("omit", nil)]
+    for s in [0, 1, 128, 160, 192, 224, 255, 256, 320, 384, 448, 456, 512, 521, 768, 1024, 2048, 3072, 4096] { baseSizes.append((String(s), s)) }
+    for (n, v) in c.sizeConsts where n != "kSecAttrKeySizeInBits" { baseSizes.append((n + "=" + desc(v), v)) }
+
+    var lines = ["label\ttype_value\tsize\tacl\tcreated\terror"]
+    var created: [(String, String, String, Any?)] = []
+    for (l, v) in candidates {
+        for (sl, s) in baseSizes {
+            let (k, e) = makeKey(type: v, size: s, usage: true)
+            lines.append("\(l)\t\(v)\t\(sl)\tprivateKeyUsage\t\(k != nil ? "yes" : "no")\t\(e)")
+            if k != nil { created.append((l, v, sl, s)) }
         }
     }
-}
-write("size-sweep.tsv", sl)
+    out.write("keytype-sweep.tsv", lines)
 
-// ---------- 4. algorithm matrix for each distinct created (type,size) ----------
-var ml = ["type_value\tsize\talgorithm\top\tkey\tsupported\troundtrip"]
-var attrL = ["type_value\tsize\treturned_type\treturned_bits\ttoken\tpub_export_len\tpriv_export"]
-var doneTS = Set<String>()
-for (_, t, sLabel, s) in created {
-    let k0 = "\(t)|\(sLabel)"
-    // collapse sizes that produce the same key: use returned attributes
-    let (kOpt, _) = makeKey(type: t, size: s, usage: true)
-    guard let k = kOpt, let pub = SecKeyCopyPublicKey(k) else { continue }
-    let a = SecKeyCopyAttributes(k) as? [String: Any] ?? [:]
-    let rt = "\(a[kSecAttrKeyType as String] ?? "")"; let rb = "\(a[kSecAttrKeySizeInBits as String] ?? "")"
-    let tok = "\(a[kSecAttrTokenID as String] ?? "")"
-    var e: Unmanaged<CFError>?
-    let pe = SecKeyCopyExternalRepresentation(pub, &e) as Data?
-    var e2: Unmanaged<CFError>?
-    let privExp = SecKeyCopyExternalRepresentation(k, &e2) == nil ? "refused " + errStr(e2) : "EXPORTED(unexpected)"
-    attrL.append("\(t)\t\(sLabel)\t\(rt)\t\(rb)\t\(tok)\t\(pe?.count ?? -1)\t\(clean(privExp))")
-    let sig = "\(rt)|\(rb)"
-    if doneTS.contains(sig) { continue }
-    doneTS.insert(sig); _ = k0
-    let msg = Data("se-sweep test message".utf8)
-    let dig = Data(SHA256.hash(data: msg))
-    for (an, alg) in algConsts {
-        let ops: [(String, SecKey, SecKeyOperationType)] = [("sign", k, .sign), ("verify", pub, .verify), ("encrypt", pub, .encrypt), ("decrypt", k, .decrypt), ("keyExchange", k, .keyExchange), ("encapsulate", pub, SecKeyOperationType(rawValue: 5)!), ("decapsulate", k, SecKeyOperationType(rawValue: 6)!)]
-        for (on, key, op) in ops {
-            let sup = SecKeyIsAlgorithmSupported(key, op, alg)
-            var rtOK = ""
-            if sup {
-                var ee: Unmanaged<CFError>?
-                switch on {
-                case "sign":
-                    let input = an.contains("Digest") || an.hasSuffix("RFC4754") || an.hasSuffix("X962") || an.hasSuffix("Raw") ? dig : msg
-                    if let sg = SecKeyCreateSignature(k, alg, input as CFData, &ee) as Data? {
-                        rtOK = SecKeyVerifySignature(pub, alg, input as CFData, sg as CFData, nil) ? "yes" : "verify-failed"
-                    } else { rtOK = "no " + errStr(ee) }
-                case "encrypt":
-                    if let ct = SecKeyCreateEncryptedData(pub, alg, Data(repeating: 7, count: 16) as CFData, &ee) as Data? {
-                        var e3: Unmanaged<CFError>?
-                        let pt = SecKeyCreateDecryptedData(k, alg, ct as CFData, &e3) as Data?
-                        if let pt = pt {
-                            rtOK = pt == Data(repeating: 7, count: 16) ? "yes" : "mismatch"
-                        } else {
-                            rtOK = "decrypt-failed " + errStr(e3)
-                        }
-                    } else { rtOK = "no " + errStr(ee) }
-                case "keyExchange":
-                    // Same-type software peer isn't generic; use own public key (self-DH) to test the op.
-                    let params = [SecKeyKeyExchangeParameter.requestedSize.rawValue: 32] as CFDictionary
-                    rtOK = SecKeyCopyKeyExchangeResult(k, alg, pub, params, &ee) != nil ? "yes(self)" : "no " + errStr(ee)
-                case "encapsulate":
-                    if let enc = encapFn, let dec = decapFn {
-                        var shared: Unmanaged<CFData>?
-                        if let ek = enc(pub, alg.rawValue, &shared, &ee)?.takeRetainedValue() {
-                            let sh = shared?.takeRetainedValue() as Data?
-                            var e3: Unmanaged<CFError>?
-                            let d2 = dec(k, alg.rawValue, ek, &e3)?.takeRetainedValue() as Data?
-                            rtOK = (sh != nil && sh == d2) ? "yes" : "decap-failed " + errStr(e3)
+    // error histogram per type
+    var hist: [String: [String: Int]] = [:]
+    for line in lines.dropFirst() {
+        let c = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+        let key = c[1]; let e = c[4] == "yes" ? "CREATED" : String(c[5].prefix(60))
+        hist[key, default: [:]][e, default: 0] += 1
+    }
+    var hl = ["type_value\toutcome\tcount"]
+    for (k, v) in hist.sorted(by: { $0.key < $1.key }) { for (e, n) in v.sorted(by: { $0.key < $1.key }) { hl.append("\(k)\t\(e)\t\(n)") } }
+    out.write("keytype-histogram.tsv", hl)
+
+    // ---------- 3. size sweep: 1...1024, then a coarse list up to 8192 ----------
+    let createdTypes = Array(Set(created.map { $0.1 })).sorted()
+    var sl = ["type_value\tsize\tacl\tcreated\terror"]
+    for t in createdTypes {
+        for acl in [true, false] {
+            for s in Array(1...1024) + [1056, 1088, 1152, 1280, 1536, 2048, 3072, 4096, 8192] {
+                let (k, e) = makeKey(type: t, size: s, usage: acl)
+                sl.append("\(t)\t\(s)\t\(acl ? "privateKeyUsage" : "none")\t\(k != nil ? "yes" : "no")\t\(k == nil ? e : "")")
+            }
+        }
+    }
+    out.write("size-sweep.tsv", sl)
+
+    // ---------- 4. algorithm matrix for each distinct created (type,size) ----------
+    var ml = ["type_value\tsize\talgorithm\top\tkey\tsupported\troundtrip"]
+    var attrL = ["type_value\tsize\treturned_type\treturned_bits\ttoken\tpub_export_len\tpriv_export"]
+    var doneTS = Set<String>()
+    for (_, t, sLabel, s) in created {
+        // collapse sizes that produce the same key: use returned attributes
+        let (kOpt, _) = makeKey(type: t, size: s, usage: true)
+        guard let k = kOpt, let pub = SecKeyCopyPublicKey(k) else { continue }
+        let a = SecKeyCopyAttributes(k) as? [String: Any] ?? [:]
+        let rt = "\(a[kSecAttrKeyType as String] ?? "")"; let rb = "\(a[kSecAttrKeySizeInBits as String] ?? "")"
+        let tok = "\(a[kSecAttrTokenID as String] ?? "")"
+        var e: Unmanaged<CFError>?
+        let pe = SecKeyCopyExternalRepresentation(pub, &e) as Data?
+        var e2: Unmanaged<CFError>?
+        let privExp = SecKeyCopyExternalRepresentation(k, &e2) == nil ? "refused " + errStr(e2) : "EXPORTED(unexpected)"
+        attrL.append("\(t)\t\(sLabel)\t\(rt)\t\(rb)\t\(tok)\t\(pe?.count ?? -1)\t\(clean(privExp))")
+        let sig = "\(rt)|\(rb)"
+        if doneTS.contains(sig) { continue }
+        doneTS.insert(sig)
+        let msg = Data("se-sweep test message".utf8)
+        let dig = Data(SHA256.hash(data: msg))
+        for (an, alg) in c.algConsts {
+            let ops: [(String, SecKey, SecKeyOperationType)] = [("sign", k, .sign), ("verify", pub, .verify), ("encrypt", pub, .encrypt), ("decrypt", k, .decrypt), ("keyExchange", k, .keyExchange), ("encapsulate", pub, SecKeyOperationType(rawValue: 5)!), ("decapsulate", k, SecKeyOperationType(rawValue: 6)!)]
+            for (on, key, op) in ops {
+                let sup = SecKeyIsAlgorithmSupported(key, op, alg)
+                var rtOK = ""
+                if sup {
+                    var ee: Unmanaged<CFError>?
+                    switch on {
+                    case "sign":
+                        let input = an.contains("Digest") || an.hasSuffix("RFC4754") || an.hasSuffix("X962") || an.hasSuffix("Raw") ? dig : msg
+                        if let sg = SecKeyCreateSignature(k, alg, input as CFData, &ee) as Data? {
+                            rtOK = SecKeyVerifySignature(pub, alg, input as CFData, sg as CFData, nil) ? "yes" : "verify-failed"
                         } else { rtOK = "no " + errStr(ee) }
-                    } else { rtOK = "spi-missing" }
-                default: break
+                    case "encrypt":
+                        if let ct = SecKeyCreateEncryptedData(pub, alg, Data(repeating: 7, count: 16) as CFData, &ee) as Data? {
+                            var e3: Unmanaged<CFError>?
+                            let pt = SecKeyCreateDecryptedData(k, alg, ct as CFData, &e3) as Data?
+                            if let pt = pt {
+                                rtOK = pt == Data(repeating: 7, count: 16) ? "yes" : "mismatch"
+                            } else {
+                                rtOK = "decrypt-failed " + errStr(e3)
+                            }
+                        } else { rtOK = "no " + errStr(ee) }
+                    case "keyExchange":
+                        // Same-type software peer isn't generic; use own public key (self-DH) to test the op.
+                        let params = [SecKeyKeyExchangeParameter.requestedSize.rawValue: 32] as CFDictionary
+                        rtOK = SecKeyCopyKeyExchangeResult(k, alg, pub, params, &ee) != nil ? "yes(self)" : "no " + errStr(ee)
+                    case "encapsulate":
+                        if let enc = encapFn, let dec = decapFn {
+                            var shared: Unmanaged<CFData>?
+                            if let ek = enc(pub, alg.rawValue, &shared, &ee)?.takeRetainedValue() {
+                                let sh = shared?.takeRetainedValue() as Data?
+                                var e3: Unmanaged<CFError>?
+                                let d2 = dec(k, alg.rawValue, ek, &e3)?.takeRetainedValue() as Data?
+                                rtOK = (sh != nil && sh == d2) ? "yes" : "decap-failed " + errStr(e3)
+                            } else { rtOK = "no " + errStr(ee) }
+                        } else { rtOK = "spi-missing" }
+                    default: break
+                    }
+                }
+                if sup { ml.append("\(rt)\t\(rb)\t\(an)\t\(on)\t\(on == "sign" || on == "decrypt" || on == "keyExchange" || on == "decapsulate" ? "private" : "public")\tyes\t\(clean(rtOK))") }
+            }
+        }
+        ml.append("\(rt)\t\(rb)\t(matrix)\t\(c.algConsts.count) algorithms x 7 ops checked\t\t\t")
+    }
+    out.write("created-attributes.tsv", attrL)
+    out.write("algorithm-matrix.tsv", ml)
+}
+
+func runObjCScan(_ out: SweepOutput) {
+    // ---------- 5. ObjC runtime: SE-related classes ----------
+    var ol: [String] = []
+    _ = dlopen("/System/Library/PrivateFrameworks/CryptoKitCBridging.framework/Versions/A/CryptoKitCBridging", RTLD_NOW)
+    _ = dlopen("/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit", RTLD_NOW)
+    var count: UInt32 = 0
+    if let all = objc_copyClassList(&count) {
+        let cls = UnsafeBufferPointer(start: all, count: Int(count))
+        for c in cls {
+            let n = String(cString: class_getName(c))
+            guard n.range(of: "SEP|SecureEnclave|Enclave|AKS|TKSE", options: .regularExpression) != nil, !n.hasPrefix("_TtC") || n.contains("Enclave") else { continue }
+            ol.append("class \(n)")
+            for meta in [false, true] {
+                let target: AnyClass = meta ? object_getClass(c)! : c
+                var mc: UInt32 = 0
+                if let ms = class_copyMethodList(target, &mc) {
+                    for i in 0..<Int(mc) { ol.append("  \(meta ? "+" : "-")\(NSStringFromSelector(method_getName(ms[i])))") }
+                    free(ms)
                 }
             }
-            if sup { ml.append("\(rt)\t\(rb)\t\(an)\t\(on)\t\(on == "sign" || on == "decrypt" || on == "keyExchange" || on == "decapsulate" ? "private" : "public")\tyes\t\(clean(rtOK))") }
         }
     }
-    ml.append("\(rt)\t\(rb)\t(matrix)\t\(algConsts.count) algorithms x 7 ops checked\t\t\t")
-}
-write("created-attributes.tsv", attrL)
-write("algorithm-matrix.tsv", ml)
-}
-
-if true {
-// ---------- 5. ObjC runtime: SE-related classes ----------
-var ol: [String] = []
-_ = dlopen("/System/Library/PrivateFrameworks/CryptoKitCBridging.framework/Versions/A/CryptoKitCBridging", RTLD_NOW)
-_ = dlopen("/System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit", RTLD_NOW)
-var count: UInt32 = 0
-if let all = objc_copyClassList(&count) {
-    let cls = UnsafeBufferPointer(start: all, count: Int(count))
-    for c in cls {
-        let n = String(cString: class_getName(c))
-        guard n.range(of: "SEP|SecureEnclave|Enclave|AKS|TKSE", options: .regularExpression) != nil, !n.hasPrefix("_TtC") || n.contains("Enclave") else { continue }
-        ol.append("class \(n)")
-        for meta in [false, true] {
-            let target: AnyClass = meta ? object_getClass(c)! : c
-            var mc: UInt32 = 0
-            if let ms = class_copyMethodList(target, &mc) {
-                for i in 0..<Int(mc) { ol.append("  \(meta ? "+" : "-")\(NSStringFromSelector(method_getName(ms[i])))") }
-                free(ms)
-            }
-        }
-    }
-}
-write("objc-classes.txt", ol)
-}
+    out.write("objc-classes.txt", ol)
 }
 struct Big { var a: (UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64,
                      UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64, UInt64) = (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0) }
@@ -226,7 +237,6 @@ func _p384SigInit(_ c: Bool, _ ac: __owned SecAccessControl, _ ctx: __owned LACo
 @_silgen_name("$s9CryptoKit13SecureEnclaveO10Curve25519O12KeyAgreementO07PrivateF0V18dataRepresentation21authenticationContextAI10Foundation4DataV_So9LAContextCSgtKcfC")
 func _x25519KAFromData(_ d: __owned Data, _ ctx: __owned LAContext?) throws -> Big
 
-func sizeOf<T>(_ t: T.Type) -> Int { MemoryLayout<T>.size }
 extension DiffieHellmanKeyAgreement {
     static var _size: Int { MemoryLayout<Self>.size }
     static func _x(_ raw: UnsafeRawPointer, _ sw: Curve25519.KeyAgreement.PrivateKey, _ praw: Data) throws -> String { try dhX25519(Self.self, raw, sw, praw) }
@@ -248,9 +258,7 @@ func dhP384<T: DiffieHellmanKeyAgreement>(_ t: T.Type, _ raw: UnsafeRawPointer, 
     let s2 = try sw.sharedSecretFromKeyAgreement(with: cpub)
     return "pub_len=\(cpub.x963Representation.count) shared_equal_with_software_P384=\(s1.withUnsafeBytes{Data($0)} == s2.withUnsafeBytes{Data($0)})"
 }
-func runXcheck() {
-try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
-if true {
+func runCrossChecks(_ out: SweepOutput) {
     var xl: [String] = []
     func rec(_ s: String) { xl.append(s); print(s) }
     let ac = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenUnlockedThisDeviceOnly, .privateKeyUsage, nil)!
@@ -339,12 +347,11 @@ if true {
         _ = try _p384SigInit(true, ac, nil)
         rec("CryptoKit(hidden) SecureEnclave.P384.Signing init(compactRepresentable:accessControl:)\tcreated (signing not exercised: no public protocol to call through)")
     } catch { rec("CryptoKit(hidden) SecureEnclave.P384.Signing\tthrew \(clean(String(describing: error)))") }
-    write("cross-checks.txt", xl)
-}
+    out.write("cross-checks.txt", xl)
 }
 
 // ---------- symbol presence on this device (dlsym) ----------
-func runSymbolCheck() {
+func runSymbolCheck(_ out: SweepOutput) {
     _ = dlopen("/System/Library/PrivateFrameworks/AppleKeyStore.framework/AppleKeyStore", RTLD_NOW)
     _ = dlopen("/System/Library/PrivateFrameworks/CryptoKitPrivate.framework/CryptoKitPrivate", RTLD_NOW)
     _ = dlopen("/System/Library/Frameworks/CryptoTokenKit.framework/CryptoTokenKit", RTLD_NOW)
@@ -360,7 +367,6 @@ func runSymbolCheck() {
         }
         lines.append("\(list)\t\(f)\t\(m)")
     }
-    write("symbols-summary.tsv", lines)
-    write("symbols-detail.tsv", detail)
+    out.write("symbols-summary.tsv", lines)
+    out.write("symbols-detail.tsv", detail)
 }
-

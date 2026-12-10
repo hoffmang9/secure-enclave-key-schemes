@@ -73,10 +73,13 @@ struct ContentView: View {
             try? tsvAll.write(to: docs.appendingPathComponent("report-all.tsv"), atomically: true, encoding: .utf8)
             try? "done".write(to: docs.appendingPathComponent("done.txt"), atomically: true, encoding: .utf8)
             DispatchQueue.main.async { output = md + "\n\n[sweep running...]" }
+            let out = SweepOutput(dir: docs.appendingPathComponent("sweep"))
             let t0 = Date()
-            runSweepPart1()
-            runXcheck()
-            runSymbolCheck()
+            let constants = runConstants(out)
+            runKeyTypeAndSizeSweep(out, constants)
+            runObjCScan(out)
+            runCrossChecks(out)
+            runSymbolCheck(out)
             try? "done in \(Int(Date().timeIntervalSince(t0)))s".write(to: docs.appendingPathComponent("sweep-done.txt"), atomically: true, encoding: .utf8)
             DispatchQueue.main.async {
                 output = md + "\n\n[sweep done]"

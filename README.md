@@ -42,18 +42,20 @@
 │   ├── probe.swift           The shared probe library
 │   ├── main.swift            Command-line entry point
 │   └── ios/                  SwiftUI wrapper and XCTest for iOS
+├── sweep/                    Shared completeness sweep core
+│   ├── SweepCore.swift       Shared implementation used by both apps
+│   └── const-names.txt       Constant names, bundled by both apps
 ├── ios-probe-sweep/          iOS app (XcodeGen) that runs the probe, then the
 │                          completeness sweep, on launch
 │   ├── project.yml
 │   ├── build.sh
-│   ├── App/                  Sweep.swift, SEProbeApp.swift
+│   ├── App/                  SEProbeApp.swift
 │   ├── Tests/
-│   └── Resources/            Constant names and export lists for the sweep
+│   └── Resources/            Export lists for the sweep
 ├── macos-sweep/              macOS completeness sweep app (XcodeGen)
 │   ├── project.yml
 │   ├── build.sh
-│   ├── Sweep/                main.swift and entitlements
-│   └── Resources/            const-names.txt
+│   └── Sweep/                main.swift and entitlements
 └── results/
     ├── public-api/           Public-API probe output (Mac mini, iPhone 18 Pro)
     ├── sweep-macbookair/     Completeness sweep output from the MacBook Air

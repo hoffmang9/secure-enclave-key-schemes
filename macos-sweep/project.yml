@@ -15,7 +15,8 @@ targets:
     platform: macOS
     sources:
       - Sweep
-      - path: Resources
+      - ../sweep/SweepCore.swift
+      - path: ../sweep/const-names.txt
         buildPhase: resources
     settings:
       base:
