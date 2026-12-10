@@ -11,15 +11,15 @@ import CryptoKit
 // https://developer.apple.com/documentation/cryptokit/secureenclave
 // and its P256, MLKEM768/MLKEM1024, and MLDSA65/MLDSA87 child pages.
 
-func takeError(_ error: Unmanaged<CFError>?) -> CFError? {
-    return error?.takeRetainedValue()
+func flattenedWhitespace(_ value: String) -> String {
+    var flattened = value.replacingOccurrences(of: "\r", with: " ")
+    flattened = flattened.replacingOccurrences(of: "\n", with: " ")
+    flattened = flattened.replacingOccurrences(of: "\t", with: " ")
+    return flattened
 }
 
 func cleanedText(_ value: String) -> String {
-    var cleaned = value.replacingOccurrences(of: "\r", with: " ")
-    cleaned = cleaned.replacingOccurrences(of: "\n", with: " ")
-    cleaned = cleaned.replacingOccurrences(of: "\t", with: " ")
-    return cleaned.trimmingCharacters(in: .whitespacesAndNewlines)
+    return flattenedWhitespace(value).trimmingCharacters(in: .whitespacesAndNewlines)
 }
 
 func truncated(_ value: String, limit: Int = 80) -> String {
@@ -55,10 +55,6 @@ func describe(_ error: CFError?, orElse fallback: String) -> String {
     return message.isEmpty ? fallback : message
 }
 
-func cfData(_ data: Data) -> CFData {
-    return data as CFData
-}
-
 func sysctlString(_ name: String) -> String {
     var size = 0
     if sysctlbyname(name, nil, &size, nil, 0) != 0 {
@@ -87,7 +83,7 @@ func makePrivateKeyUsageAccessControl() -> (acl: SecAccessControl?, error: Strin
         .privateKeyUsage,
         &accessControlError
     ) else {
-        let message = describe(takeError(accessControlError))
+        let message = describe(accessControlError?.takeRetainedValue())
         return (
             nil,
             message.isEmpty ? "SecAccessControlCreateWithFlags returned nil" : message

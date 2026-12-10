@@ -190,24 +190,24 @@ func signRoundtrip(
     guard let signature = SecKeyCreateSignature(
         privateKey,
         algorithm,
-        cfData(message),
+        message as CFData,
         &signatureError
     ) else {
-        let messageText = describe(takeError(signatureError), orElse: "signature creation failed")
+        let messageText = describe(signatureError?.takeRetainedValue(), orElse: "signature creation failed")
         return Outcome(result: "no", error: messageText)
     }
     var verifyError: Unmanaged<CFError>?
     let verified = SecKeyVerifySignature(
         publicKey,
         algorithm,
-        cfData(message),
+        message as CFData,
         signature,
         &verifyError
     )
     if verified {
         return Outcome(result: "yes")
     }
-    let messageText = describe(takeError(verifyError), orElse: "verify returned false")
+    let messageText = describe(verifyError?.takeRetainedValue(), orElse: "verify returned false")
     return Outcome(result: "no", error: messageText)
 }
 
@@ -230,10 +230,10 @@ func encryptRoundtrip(
     guard let ciphertext = SecKeyCreateEncryptedData(
         publicKey,
         algorithm,
-        cfData(plaintext),
+        plaintext as CFData,
         &encryptionError
     ) else {
-        let messageText = describe(takeError(encryptionError), orElse: "encryption failed")
+        let messageText = describe(encryptionError?.takeRetainedValue(), orElse: "encryption failed")
         return Outcome(result: "no", error: messageText)
     }
     var decryptionError: Unmanaged<CFError>?
@@ -243,7 +243,7 @@ func encryptRoundtrip(
         ciphertext,
         &decryptionError
     ) else {
-        let messageText = describe(takeError(decryptionError), orElse: "decryption failed")
+        let messageText = describe(decryptionError?.takeRetainedValue(), orElse: "decryption failed")
         return Outcome(result: "no", error: messageText)
     }
     let matched = (decrypted as Data) == plaintext
@@ -298,9 +298,9 @@ func keyExchangeRoundtrip(
     )
 
     guard let firstSecret = firstSecret, let secondSecret = secondSecret else {
-        var messageText = describe(takeError(firstError))
+        var messageText = describe(firstError?.takeRetainedValue())
         if messageText.isEmpty {
-            messageText = describe(takeError(secondError), orElse: "key exchange failed")
+            messageText = describe(secondError?.takeRetainedValue(), orElse: "key exchange failed")
         }
         return Outcome(result: "no", error: messageText)
     }
@@ -334,7 +334,7 @@ func makeSoftwarePeer(for candidate: KeyCandidate) -> SoftwarePeer {
             peer.error = "software public key unavailable"
         }
     } else {
-        let message = describe(takeError(softwareKeyError), orElse: "software key generation failed")
+        let message = describe(softwareKeyError?.takeRetainedValue(), orElse: "software key generation failed")
         peer.error = message
     }
     return peer
@@ -499,7 +499,7 @@ func probeSecKeyRows(_ rows: inout [Row]) {
                     supported: "yes"
                 ))
             } else {
-                var messageText = describe(takeError(creationError))
+                var messageText = describe(creationError?.takeRetainedValue())
                 if messageText.isEmpty {
                     messageText = "key creation failed"
                 }
@@ -555,7 +555,7 @@ func probeSecKeyRows(_ rows: inout [Row]) {
                     supported: "yes"
                 ))
             } else {
-                var messageText = describe(takeError(representationError))
+                var messageText = describe(representationError?.takeRetainedValue())
                 if messageText.isEmpty {
                     messageText = "SecKeyCopyExternalRepresentation returned nil"
                 }

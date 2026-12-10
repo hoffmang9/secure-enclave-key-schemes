@@ -28,8 +28,6 @@ func reportHeader() -> [String] {
     lines.append("# Chip: \(sysctlString("machdep.cpu.brand_string"))")
     lines.append("# Machine: \(sysctlString("hw.machine"))")
     lines.append("# Model: \(sysctlString("hw.model"))")
-    #elseif os(iOS)
-    lines.append("# Machine: \(sysctlString("hw.machine"))")
     #else
     lines.append("# Machine: \(sysctlString("hw.machine"))")
     #endif
@@ -56,9 +54,7 @@ func reportHeader() -> [String] {
 }
 
 func sanitizedCell(_ raw: String, markdown: Bool) -> String {
-    var value = raw.replacingOccurrences(of: "\t", with: " ")
-    value = value.replacingOccurrences(of: "\r", with: " ")
-    value = value.replacingOccurrences(of: "\n", with: " ")
+    var value = flattenedWhitespace(raw)
     if markdown {
         value = value.replacingOccurrences(of: "|", with: "/")
     }
