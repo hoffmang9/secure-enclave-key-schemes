@@ -1,14 +1,18 @@
-# Apple Secure Enclave: which public-key schemes it actually supports
+# Apple Secure Enclave and Android Keystore: which key schemes they actually support
 
-*Measured on real hardware, Dec 9–10, 2026. Devices: Mac mini (M4 Pro, macOS 27.0.1), MacBook Air (Apple M4, macOS 27.2.1), iPhone 18 Pro (iOS 27.2.1, build 24B156).*
+*Measured on real hardware, Dec 9–11, 2026. Apple devices: Mac mini
+(M4 Pro, macOS 27.0.1), MacBook Air (Apple M4, macOS 27.2.1), iPhone 18
+Pro (iOS 27.2.1, build 24B156). Android device: Google Pixel 8a (Tensor
+G3, Android 16 / SDK 36, security patch 2026-04-05).*
 
 ## Summary
 
 - **Public, documented API:** the Secure Enclave creates **EC P-256 and P-384** keys through `SecKey`, and CryptoKit exposes **P-256, ML-KEM-768/1024 and ML-DSA-65/87**. Everything else in the public API fails: P-192, P-224, P-521, RSA and DSA. No private key can be exported.
 - **Private (SPI) API:** the enclave also creates **Ed25519, X25519, Kyber-768/1024 (pre-standard), ML-KEM and ML-DSA** keys through undocumented `SecKey` key types, plus PKA P-256/P-384 keys and attestation keys. CryptoKit also contains hidden `SecureEnclave.P384` and `SecureEnclave.Curve25519` types.
-- **Not supported anywhere we looked:** secp256k1, Ed448, X448, P-521, RSA, brainpool, SM2, SLH-DSA, X-Wing and the hybrid-signature types.
+- **Not supported by the Secure Enclave:** secp256k1, Ed448, X448, P-521, RSA, brainpool, SM2, SLH-DSA, X-Wing and the hybrid-signature types.
 - **Mac and iPhone behave the same.** The public-API probe matched row for row between the Mac mini and the iPhone. The private-API sweep found zero capability differences between the MacBook Air and the iPhone. The only differences were macOS-only legacy key types, which don't exist on iOS.
 - **For shipping code, use only the public API:** P-256 everywhere, P-384 via `SecKey`, and ML-KEM/ML-DSA via CryptoKit on OS 26+.
+- **Android Keystore (Pixel 8a):** StrongBox (Titan M2, KeyMint 3) creates EC keys at P-256 only; TEE (Trusty, KeyMint 4) also creates P-384, P-521, Ed25519, X25519 and RSA-2048/3072/4096. secp256k1 is rejected by the Android framework on both tiers, as are StrongBox P-384/P-521 ("Unsupported StrongBox EC key size ... Supported: 256"), StrongBox Ed25519/X25519 ("Unsupported StrongBox EC: ed25519") and the `NamedParameterSpec` variants ("EC may only use ECGenParameterSpec") before they reach KeyMint. KeyMint itself rejects StrongBox RSA-3072/4096 and AES-192 with -6 `UNSUPPORTED_KEY_SIZE`, HMAC-SHA384 with -59 `UNSUPPORTED_MIN_MAC_LENGTH` and HMAC-SHA512 with -12 `UNSUPPORTED_DIGEST`; the TEE accepts them. StrongBox P-256 SHA-512 signing fails with -38 `INVALID_ARGUMENT`. Both return five-certificate chains for attested P-256 and RSA-2048 keys; the chains are internally consistent (each certificate verifies against the next) up to a self-signed root named Key Attestation CA1, at KeyMint v3 on StrongBox and v4 on the TEE; the probe does not pin Google's root key (`rootPubKeySha256` is recorded for comparison).
 
 ## Support matrix
 
@@ -29,6 +33,52 @@
 | secp256k1, brainpool, SM2 | — | — | Rejected | MacBook Air / iPhone |
 | Ed448, X448 | — | — | Rejected (types 107/108 exist but the enclave refuses them) | MacBook Air / iPhone |
 | SLH-DSA, X-Wing, HybridSig (112–114) | — | — | Rejected | MacBook Air / iPhone |
+
+## Android Keystore: StrongBox vs TEE (Pixel 8a)
+
+The Android probe ran on a Google Pixel 8a (Tensor G3, Android 16 / SDK
+36, security patch 2026-04-05, bootloader locked, verified boot green).
+StrongBox is KeyMint v3 (300), "CitadelKeymint" on Titan M2. The TEE is
+KeyMint v4 (400), "TEE KeyMint in Rust" on Trusty.
+
+| Capability | StrongBox (Titan M2, KeyMint 3) | TEE (Trusty, KeyMint 4) |
+|---|---|---|
+| EC P-256 sign and ECDH | Yes; SHA-512 signing fails after key generation with -38 `INVALID_ARGUMENT` (KeyMint) | Yes |
+| EC P-384, P-521 | No; framework rejects before KeyMint ("Unsupported StrongBox EC key size ... Supported: 256") | Yes |
+| secp256k1 | No; framework curve-name rejection | No; framework curve-name rejection |
+| Ed25519, X25519 | No; framework rejects ("Unsupported StrongBox EC: ed25519"/"x25519") | Yes: Ed25519 via `EC` + `ECGenParameterSpec("ed25519")`; X25519 via `EC` or `XDH` + `ECGenParameterSpec("x25519")`. `NamedParameterSpec` variants hit the framework restriction "EC may only use ECGenParameterSpec", and the `EdDSA`/`X25519` generator names are not available ("no such algorithm") |
+| RSA-2048 | Yes (slow key generation) | Yes |
+| RSA-3072/4096 | No (KeyMint -6 `UNSUPPORTED_KEY_SIZE`) | Yes |
+| AES-128/256 GCM/CBC/CTR | Yes | Yes |
+| AES-192 | No (KeyMint -6 `UNSUPPORTED_KEY_SIZE`) | Yes |
+| HMAC-SHA256 | Yes | Yes |
+| HMAC-SHA384/512 | No (KeyMint -59 `UNSUPPORTED_MIN_MAC_LENGTH` / -12 `UNSUPPORTED_DIGEST`) | Yes |
+| 3DES-168 CBC | Yes | Yes |
+| `PURPOSE_ATTEST_KEY` | Yes | Yes |
+| Attestation chain | 5 certificates, internally consistent to a self-signed Key Attestation CA1 (root not pinned), v300 | 5 certificates, internally consistent to a self-signed Key Attestation CA1 (root not pinned), v400 + module hash |
+
+**Rejected by:** "framework" means the Android framework rejects the
+request with `InvalidAlgorithmParameterException` (or `NoSuchAlgorithmException` for generator names the provider does not offer) before it reaches
+KeyMint; "KeyMint" means the keystore implementation returns the named
+error.
+
+For comparison, the iPhone Secure Enclave supports P-256 and P-384
+through the public API; Ed25519 and X25519 are reachable only through
+the private (SPI) API; P-521, secp256k1 and RSA are rejected. See the
+Apple sections below for the full matrix.
+
+**Limitation:** this is a single device. The phone was locked during the
+run (`KeyguardManager.isDeviceLocked=true`), so the
+unlocked-device-required positive case, the 300-second authentication
+timeout window, the biometric-positive signing cases and the
+user-presence positive case were not run to success. Key generation,
+locked-state enforcement, all curves, algorithms and digests, and
+attestation were verified. `userConfirmationRequired` rows fail signing
+with KeyMint -71 `NO_USER_CONFIRMATION` on both tiers, and the ENV row
+reports `confirmationPromptSupported=false`, so this case is unsupported
+on this device regardless of lock state. `userPresenceRequired` rows fail
+signing with -69 `PROOF_OF_PRESENCE_REQUIRED` on both tiers; a positive
+case needs a user-presence gesture, which was not exercised.
 
 ## Repository layout
 
@@ -61,10 +111,17 @@
 │   ├── project.yml
 │   ├── build.sh
 │   └── Sweep/                main.swift and entitlements
+├── android-probe/            Android Keystore probe (StrongBox and TEE)
+│   ├── build.sh
+│   ├── collect-baseline.sh   Collects a sanitized device baseline
+│   ├── README.md
+│   └── src/                  Manifest and probe sources
 └── results/
     ├── public-api/           Public-API probe output (Mac mini, iPhone 18 Pro)
     ├── sweep-macbookair/     Completeness sweep output from the MacBook Air
-    └── sweep-iphone18pro/    Completeness sweep output from the iPhone 18 Pro
+    ├── sweep-iphone18pro/    Completeness sweep output from the iPhone 18 Pro
+    └── android-pixel8a-android16/
+                              Android Keystore probe output (Pixel 8a)
 ```
 
 ## Requirements
@@ -73,6 +130,9 @@
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) to generate the Xcode projects from `project.yml`.
 - An Apple Developer team for signing. The apps must be signed; see [Signing requirements](#signing-requirements).
 - A physical device with a Secure Enclave: an Apple silicon Mac, or an iPhone or iPad. The Simulator has no Secure Enclave.
+- For the Android probe: JDK 17, Android SDK platform 36 and build-tools
+  36.0.0, and a physical Android device with a hardware keystore. See
+  [android-probe/README.md](android-probe/README.md).
 
 ## Building and running
 
@@ -136,12 +196,41 @@ This is the app used for the MacBook Air completeness sweep.
 
    The first argument selects the part to run: `all` (default), `sweep`, `objc` or `xcheck`. The second is the output directory (default `./out`, relative to the current directory). `const-names.txt` is read from the app bundle.
 
+### Android Keystore probe (`android-probe/`)
+
+Set `ANDROID_HOME` or `ANDROID_SDK_ROOT`, then build and install:
+
+```sh
+./android-probe/build.sh
+adb install -r android-probe/out/keystore-probe.apk
+adb shell am start -n org.example.keystoreprobe/.MainActivity
+```
+
+The activity starts the probe on launch and writes `results.jsonl` to
+the app's files directory, and logs each row under the `KeystoreProbe`
+tag. Collect the full file with:
+
+```sh
+adb exec-out run-as org.example.keystoreprobe cat files/results.jsonl \
+    > results.jsonl
+```
+
+Collect the device baseline with `./android-probe/collect-baseline.sh`,
+which writes a filtered `device-baseline.txt`.
+
+See [android-probe/README.md](android-probe/README.md) for the test
+list, the output format and how to collect `results.jsonl` and
+`device-baseline.txt`.
+
 ## Published results
 
 - `results/public-api/mac-mini-m4pro-macos27.0.1-all.tsv`: public-API probe, Mac mini (M4 Pro, macOS 27.0.1), all rows.
 - `results/public-api/iphone18pro-ios27.2.1.tsv` and `...-all.tsv`: public-API probe, iPhone 18 Pro (iOS 27.2.1).
 - `results/sweep-macbookair/`: completeness sweep, MacBook Air (Apple M4, macOS 27.2.1).
 - `results/sweep-iphone18pro/`: completeness sweep, iPhone 18 Pro (iOS 27.2.1).
+- `results/android-pixel8a-android16/`: Android Keystore probe, Pixel 8a
+  (Android 16 / SDK 36), with `results.jsonl`, `device-baseline.txt`,
+  `attestation-parsed.json` and `SUMMARY.md`.
 
 Sweep output files:
 
@@ -288,18 +377,34 @@ If the size is omitted, these defaults apply:
 - **Type values outside the swept ranges:** the 32-bit space wasn't exhausted, although every exported constant was tried.
 - **iPhone-only symbols:** the iPhone was checked against the Mac's export lists, so a symbol that exists only on the iPhone wouldn't have been noticed.
 - **Managed devices:** behaviour on supervised or MDM-managed devices wasn't checked.
-- **Scope:** the results cover these three devices and OS versions only.
+- **Scope:** the results cover these three Apple devices and OS versions only.
+
+**Android scope:**
+
+- Tested on a single device: Pixel 8a (Tensor G3, Android 16/SDK 36,
+  patch 2026-04-05, bootloader locked, verified boot green).
+- The run was on a locked device, so the user-presence and
+  user-confirmation cases were not completed; see the
+  [Android Keystore section](#android-keystore-strongbox-vs-tee-pixel-8a)
+  and [SUMMARY.md](results/android-pixel8a-android16/SUMMARY.md) for the
+  full caveats.
+- Only the Android framework's public Keystore APIs were exercised;
+  vendor extensions were not.
 
 ## Contributing
 
-Contributions are welcome: results from other Apple devices and OS
-versions, code fixes, and documentation. See
+Contributions are welcome: results from other Apple and Android devices
+and OS versions, code fixes, and documentation. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit results and what to
-leave out (no device UDIDs, serial numbers, team IDs or signing material).
+leave out (no device identifiers or signing material).
 
-**Expanding this project to Android is invited.** We welcome pull requests
-and issues for an equivalent probe of Android Keystore, StrongBox and TEE
-key scheme support, with a comparable results format.
+**More devices are invited.** The Android Keystore
+probe and Pixel 8a results are included. We welcome results from more
+Android devices and versions (Samsung Knox Vault, other OEMs and SoCs,
+StrongBox-less devices) and from other Apple devices, plus contributions
+that complete the unlocked-device, timeout-window, biometric-positive and
+user-presence cases (and user confirmation on devices that support
+ConfirmationPrompt).
 
 ## License
 

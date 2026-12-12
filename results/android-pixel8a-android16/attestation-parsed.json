@@ -1,0 +1,487 @@
+[
+ {
+  "tier": "StrongBox",
+  "test": "secp256r1/PURPOSE_ATTEST_KEY",
+  "category": "EC-attest-key",
+  "chainLen": 1,
+  "attestationVersion": 300,
+  "attestationSecurityLevel": "StrongBox",
+  "keymintVersion": 300,
+  "keymintSecurityLevel": "StrongBox",
+  "challengeMatches": true,
+  "uniqueIdLen": 0,
+  "softwareEnforced": {
+   "creationDateTime": 1797035377911,
+   "attestationApplicationId": "(present, 73B)"
+  },
+  "hardwareEnforced": {
+   "purpose": [
+    2
+   ],
+   "algorithm": 3,
+   "keySize": 256,
+   "digest": [
+    4
+   ],
+   "ecCurve": 1,
+   "noAuthRequired": true,
+   "origin": 0,
+   "rootOfTrust": {
+    "verifiedBootKeySha256Prefix": "1762092c8a43(hash of key, redacted)",
+    "deviceLocked": true,
+    "verifiedBootState": "Verified",
+    "verifiedBootHashPresent": true
+   },
+   "osVersion": 160000,
+   "osPatchLevel": 202604,
+   "vendorPatchLevel": 20260405,
+   "bootPatchLevel": 20260405
+  },
+  "rootPubKeySha256": "bd424436d56fd4d0f939e049a1e9b3691cf92e936813746a4fd224380761bfbd",
+  "chain": [
+   {
+    "i": 0,
+    "subject": "CN=Android Keystore Key",
+    "issuer": "CN=Android Keystore Key",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "1970-01-01",
+    "notAfter": "2048-01-01",
+    "sigOK": "FAIL:InvalidSignature"
+   }
+  ]
+ },
+ {
+  "tier": "StrongBox",
+  "test": "P-256 attested",
+  "category": "Attestation",
+  "chainLen": 5,
+  "attestationVersion": 300,
+  "attestationSecurityLevel": "StrongBox",
+  "keymintVersion": 300,
+  "keymintSecurityLevel": "StrongBox",
+  "challengeMatches": true,
+  "uniqueIdLen": 0,
+  "softwareEnforced": {
+   "creationDateTime": 1797035419988,
+   "attestationApplicationId": "(present, 73B)"
+  },
+  "hardwareEnforced": {
+   "purpose": [
+    2,
+    3
+   ],
+   "algorithm": 3,
+   "keySize": 256,
+   "digest": [
+    4
+   ],
+   "ecCurve": 1,
+   "noAuthRequired": true,
+   "origin": 0,
+   "rootOfTrust": {
+    "verifiedBootKeySha256Prefix": "1762092c8a43(hash of key, redacted)",
+    "deviceLocked": true,
+    "verifiedBootState": "Verified",
+    "verifiedBootHashPresent": true
+   },
+   "osVersion": 160000,
+   "osPatchLevel": 202604,
+   "vendorPatchLevel": 20260405,
+   "bootPatchLevel": 20260405
+  },
+  "rootPubKeySha256": "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec",
+  "chain": [
+   {
+    "i": 0,
+    "subject": "CN=Android Keystore Key",
+    "issuer": "CN=device-specific-id-omitted,O=StrongBox",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "1970-01-01",
+    "notAfter": "2048-01-01",
+    "sigOK": true
+   },
+   {
+    "i": 1,
+    "subject": "CN=device-specific-id-omitted,O=StrongBox",
+    "issuer": "CN=Droid CA3,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "2026-12-05",
+    "notAfter": "2026-12-19",
+    "sigOK": true
+   },
+   {
+    "i": 2,
+    "subject": "CN=Droid CA3,O=Google LLC",
+    "issuer": "CN=Droid CA2,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-12-02",
+    "notAfter": "2027-02-10",
+    "sigOK": true
+   },
+   {
+    "i": 3,
+    "subject": "CN=Droid CA2,O=Google LLC",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-02-09",
+    "notAfter": "2029-02-08",
+    "sigOK": true
+   },
+   {
+    "i": 4,
+    "subject": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2025-07-17",
+    "notAfter": "2035-07-15",
+    "sigOK": true
+   }
+  ]
+ },
+ {
+  "tier": "StrongBox",
+  "test": "RSA-2048 attested",
+  "category": "Attestation",
+  "chainLen": 5,
+  "attestationVersion": 300,
+  "attestationSecurityLevel": "StrongBox",
+  "keymintVersion": 300,
+  "keymintSecurityLevel": "StrongBox",
+  "challengeMatches": true,
+  "uniqueIdLen": 0,
+  "softwareEnforced": {
+   "creationDateTime": 1797035420229,
+   "attestationApplicationId": "(present, 73B)"
+  },
+  "hardwareEnforced": {
+   "purpose": [
+    2,
+    3
+   ],
+   "algorithm": 1,
+   "keySize": 2048,
+   "digest": [
+    4
+   ],
+   "padding": [
+    5
+   ],
+   "200": 65537,
+   "noAuthRequired": true,
+   "origin": 0,
+   "rootOfTrust": {
+    "verifiedBootKeySha256Prefix": "1762092c8a43(hash of key, redacted)",
+    "deviceLocked": true,
+    "verifiedBootState": "Verified",
+    "verifiedBootHashPresent": true
+   },
+   "osVersion": 160000,
+   "osPatchLevel": 202604,
+   "vendorPatchLevel": 20260405,
+   "bootPatchLevel": 20260405
+  },
+  "rootPubKeySha256": "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec",
+  "chain": [
+   {
+    "i": 0,
+    "subject": "CN=Android Keystore Key",
+    "issuer": "CN=device-specific-id-omitted,O=StrongBox",
+    "key": "RSA-2048",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "1970-01-01",
+    "notAfter": "2048-01-01",
+    "sigOK": true
+   },
+   {
+    "i": 1,
+    "subject": "CN=device-specific-id-omitted,O=StrongBox",
+    "issuer": "CN=Droid CA3,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "2026-12-05",
+    "notAfter": "2026-12-19",
+    "sigOK": true
+   },
+   {
+    "i": 2,
+    "subject": "CN=Droid CA3,O=Google LLC",
+    "issuer": "CN=Droid CA2,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-12-02",
+    "notAfter": "2027-02-10",
+    "sigOK": true
+   },
+   {
+    "i": 3,
+    "subject": "CN=Droid CA2,O=Google LLC",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-02-09",
+    "notAfter": "2029-02-08",
+    "sigOK": true
+   },
+   {
+    "i": 4,
+    "subject": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2025-07-17",
+    "notAfter": "2035-07-15",
+    "sigOK": true
+   }
+  ]
+ },
+ {
+  "tier": "TEE",
+  "test": "secp256r1/PURPOSE_ATTEST_KEY",
+  "category": "EC-attest-key",
+  "chainLen": 1,
+  "attestationVersion": 400,
+  "attestationSecurityLevel": "TrustedEnvironment",
+  "keymintVersion": 400,
+  "keymintSecurityLevel": "TrustedEnvironment",
+  "challengeMatches": true,
+  "uniqueIdLen": 0,
+  "softwareEnforced": {
+   "creationDateTime": 1797035440367,
+   "attestationApplicationId": "(present, 73B)",
+   "moduleHash": "fd58ff8a1e9a75ff..."
+  },
+  "hardwareEnforced": {
+   "purpose": [
+    2
+   ],
+   "algorithm": 3,
+   "keySize": 256,
+   "digest": [
+    4
+   ],
+   "ecCurve": 1,
+   "noAuthRequired": true,
+   "origin": 0,
+   "rootOfTrust": {
+    "verifiedBootKeySha256Prefix": "1762092c8a43(hash of key, redacted)",
+    "deviceLocked": true,
+    "verifiedBootState": "Verified",
+    "verifiedBootHashPresent": true
+   },
+   "osVersion": 160000,
+   "osPatchLevel": 202604,
+   "vendorPatchLevel": 20260405,
+   "bootPatchLevel": 20260405
+  },
+  "rootPubKeySha256": "51b6be4ec3d6c8664c49ad8b7233f6021aac0f540fb8fcc5280c5454b4ea5164",
+  "chain": [
+   {
+    "i": 0,
+    "subject": "CN=Android Keystore Key",
+    "issuer": "CN=Android Keystore Key",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "1970-01-01",
+    "notAfter": "2048-01-01",
+    "sigOK": "FAIL:InvalidSignature"
+   }
+  ]
+ },
+ {
+  "tier": "TEE",
+  "test": "P-256 attested",
+  "category": "Attestation",
+  "chainLen": 5,
+  "attestationVersion": 400,
+  "attestationSecurityLevel": "TrustedEnvironment",
+  "keymintVersion": 400,
+  "keymintSecurityLevel": "TrustedEnvironment",
+  "challengeMatches": true,
+  "uniqueIdLen": 0,
+  "softwareEnforced": {
+   "creationDateTime": 1797035495948,
+   "attestationApplicationId": "(present, 73B)",
+   "moduleHash": "fd58ff8a1e9a75ff..."
+  },
+  "hardwareEnforced": {
+   "purpose": [
+    2,
+    3
+   ],
+   "algorithm": 3,
+   "keySize": 256,
+   "digest": [
+    4
+   ],
+   "ecCurve": 1,
+   "noAuthRequired": true,
+   "origin": 0,
+   "rootOfTrust": {
+    "verifiedBootKeySha256Prefix": "1762092c8a43(hash of key, redacted)",
+    "deviceLocked": true,
+    "verifiedBootState": "Verified",
+    "verifiedBootHashPresent": true
+   },
+   "osVersion": 160000,
+   "osPatchLevel": 202604,
+   "vendorPatchLevel": 20260405,
+   "bootPatchLevel": 20260405
+  },
+  "rootPubKeySha256": "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec",
+  "chain": [
+   {
+    "i": 0,
+    "subject": "CN=Android Keystore Key",
+    "issuer": "CN=device-specific-id-omitted,O=TEE",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "1970-01-01",
+    "notAfter": "2048-01-01",
+    "sigOK": true
+   },
+   {
+    "i": 1,
+    "subject": "CN=device-specific-id-omitted,O=TEE",
+    "issuer": "CN=Droid CA3,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "2026-12-01",
+    "notAfter": "2026-12-15",
+    "sigOK": true
+   },
+   {
+    "i": 2,
+    "subject": "CN=Droid CA3,O=Google LLC",
+    "issuer": "CN=Droid CA2,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-11-28",
+    "notAfter": "2027-02-06",
+    "sigOK": true
+   },
+   {
+    "i": 3,
+    "subject": "CN=Droid CA2,O=Google LLC",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-02-09",
+    "notAfter": "2029-02-08",
+    "sigOK": true
+   },
+   {
+    "i": 4,
+    "subject": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2025-07-17",
+    "notAfter": "2035-07-15",
+    "sigOK": true
+   }
+  ]
+ },
+ {
+  "tier": "TEE",
+  "test": "RSA-2048 attested",
+  "category": "Attestation",
+  "chainLen": 5,
+  "attestationVersion": 400,
+  "attestationSecurityLevel": "TrustedEnvironment",
+  "keymintVersion": 400,
+  "keymintSecurityLevel": "TrustedEnvironment",
+  "challengeMatches": true,
+  "uniqueIdLen": 0,
+  "softwareEnforced": {
+   "creationDateTime": 1797035496083,
+   "attestationApplicationId": "(present, 73B)",
+   "moduleHash": "fd58ff8a1e9a75ff..."
+  },
+  "hardwareEnforced": {
+   "purpose": [
+    2,
+    3
+   ],
+   "algorithm": 1,
+   "keySize": 2048,
+   "digest": [
+    4
+   ],
+   "padding": [
+    5
+   ],
+   "200": 65537,
+   "noAuthRequired": true,
+   "origin": 0,
+   "rootOfTrust": {
+    "verifiedBootKeySha256Prefix": "1762092c8a43(hash of key, redacted)",
+    "deviceLocked": true,
+    "verifiedBootState": "Verified",
+    "verifiedBootHashPresent": true
+   },
+   "osVersion": 160000,
+   "osPatchLevel": 202604,
+   "vendorPatchLevel": 20260405,
+   "bootPatchLevel": 20260405
+  },
+  "rootPubKeySha256": "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec",
+  "chain": [
+   {
+    "i": 0,
+    "subject": "CN=Android Keystore Key",
+    "issuer": "CN=device-specific-id-omitted,O=TEE",
+    "key": "RSA-2048",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "1970-01-01",
+    "notAfter": "2048-01-01",
+    "sigOK": true
+   },
+   {
+    "i": 1,
+    "subject": "CN=device-specific-id-omitted,O=TEE",
+    "issuer": "CN=Droid CA3,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA256",
+    "notBefore": "2026-12-01",
+    "notAfter": "2026-12-15",
+    "sigOK": true
+   },
+   {
+    "i": 2,
+    "subject": "CN=Droid CA3,O=Google LLC",
+    "issuer": "CN=Droid CA2,O=Google LLC",
+    "key": "EC-secp256r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-11-28",
+    "notAfter": "2027-02-06",
+    "sigOK": true
+   },
+   {
+    "i": 3,
+    "subject": "CN=Droid CA2,O=Google LLC",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2026-02-09",
+    "notAfter": "2029-02-08",
+    "sigOK": true
+   },
+   {
+    "i": 4,
+    "subject": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "issuer": "C=US,O=Google LLC,OU=Android,CN=Key Attestation CA1",
+    "key": "EC-secp384r1",
+    "sigAlg": "ecdsa-with-SHA384",
+    "notBefore": "2025-07-17",
+    "notAfter": "2035-07-15",
+    "sigOK": true
+   }
+  ]
+ }
+]
