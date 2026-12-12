@@ -9,10 +9,13 @@ body:
       value: |
         Thanks for sharing results. Please read CONTRIBUTING.md first.
 
-        **Do not include device UDIDs, serial numbers, Apple team IDs,
-        signing identities, certificates, provisioning profiles, user or
-        host names, or home directory paths.** Model identifiers such as
-        `iPhone19,2` or `Mac16,11` are fine.
+        **Do not include device UDIDs, serial numbers, IMEI/MEID,
+        Wi-Fi/Bluetooth MAC addresses or `ANDROID_ID`; Apple team IDs,
+        signing identities, certificates, provisioning profiles; or user or
+        host names and home directory paths.** Probe output is designed to
+        be shareable as produced, but review it before posting. Model
+        identifiers such as `iPhone19,2` or `Mac16,11`, and Android model
+        names, are fine.
   - type: dropdown
     id: platform
     attributes:
@@ -36,24 +39,25 @@ body:
     id: chip
     attributes:
       label: Chip or SoC
-      placeholder: e.g. Apple M4, A19 Pro
+      placeholder: e.g. Apple M4, A19 Pro, Tensor G3
     validations:
       required: false
   - type: input
     id: os
     attributes:
       label: OS version and build
-      placeholder: e.g. iOS 27.2.1 (24B156), macOS 27.2.1 (26B131)
+      placeholder: e.g. iOS 27.2.1 (24B156), Android 16 (SDK 36)
     validations:
       required: true
   - type: textarea
     id: probe
     attributes:
-      label: Probe output (TSV)
+      label: Probe output
       description: >-
         Paste the public-API probe TSV output (preferably `--tsv --all`), or
-        attach the file by dragging it into this box. Use a collapsed
-        section or an attachment for large output.
+        attach the file by dragging it into this box. Android contributors
+        can attach `results.jsonl`. Use a collapsed section or an attachment
+        for large output.
     validations:
       required: false
   - type: textarea
@@ -64,7 +68,7 @@ body:
         Attach the completeness sweep output files (for example
         keytype-sweep.tsv, size-sweep.tsv, algorithm-matrix.tsv,
         cross-checks.txt), or say which ones you ran. Android contributors
-        can attach output from an equivalent probe.
+        can attach `device-baseline.txt`.
     validations:
       required: false
   - type: textarea
@@ -72,8 +76,9 @@ body:
     attributes:
       label: Notes
       description: >-
-        Xcode or toolchain version, how the app was signed and run, anything
-        that differs from the published results, and anything unusual.
+        Xcode, JDK or Android SDK version, how the app was signed and run,
+        anything that differs from the published results, and anything
+        unusual.
     validations:
       required: false
   - type: checkboxes
@@ -82,7 +87,10 @@ body:
       label: Confirmation
       options:
         - label: >-
-            I checked that this submission contains no device identifiers
-            (UDID, serial number, etc.) and no signing material (team ID,
-            certificates, provisioning profiles, keys).
+            I reviewed the submission before posting. Probe output is
+            designed to be shareable as produced; it contains no device
+            identifiers (UDID, serial number, IMEI/MEID, MAC, ANDROID_ID,
+            certificate chains, per-device certificate IDs, etc.) and no
+            signing material (team ID, certificates, provisioning profiles,
+            keys).
           required: true

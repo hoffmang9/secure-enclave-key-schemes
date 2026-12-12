@@ -25,3 +25,10 @@ xcuserdata/
 out/
 *.log
 .DS_Store
+
+# Android build output and signing material
+*.apk
+*.idsig
+*.keystore
+*.jks
+android-probe/out/

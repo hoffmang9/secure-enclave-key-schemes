@@ -1,0 +1,143 @@
+ro.product.manufacturer=Google
+ro.product.model=Pixel 8a
+ro.product.device=akita
+ro.build.version.release=16
+ro.build.version.sdk=36
+ro.build.version.security_patch=2026-04-05
+ro.vendor.build.security_patch=2026-04-05
+ro.boot.vbmeta.device_state=locked
+ro.boot.verifiedbootstate=green
+ro.build.fingerprint=google/akita/akita:16/CP1A.260405.005/15001963:user/release-keys
+ro.soc.manufacturer=Google
+ro.soc.model=Tensor G3
+ro.hardware=akita
+ro.product.first_api_level=34
+ro.vendor.api_level=34
+---FEAT
+feature:android.hardware.biometrics.face
+feature:android.hardware.fingerprint
+feature:android.hardware.hardware_keystore=400
+feature:android.hardware.keystore.app_attest_key
+feature:android.hardware.security.model.compatible
+feature:android.hardware.strongbox_keystore=300
+---SVC
+37	android.hardware.gatekeeper.IGatekeeper/default: []
+71	android.hardware.security.keymint.IKeyMintDevice/default: []
+72	android.hardware.security.keymint.IKeyMintDevice/strongbox: []
+73	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+74	android.hardware.security.keymint.IRemotelyProvisionedComponent/strongbox: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+76	android.hardware.security.secureclock.ISecureClock/default: []
+77	android.hardware.security.sharedsecret.ISharedSecret/default: []
+78	android.hardware.security.sharedsecret.ISharedSecret/strongbox: []
+85	android.hardware.weaver.IWeaver/default: []
+92	android.security.authorization: [android.security.authorization.IKeystoreAuthorization]
+94	android.security.legacykeystore: [android.security.legacykeystore.ILegacyKeystore]
+95	android.security.maintenance: [android.security.maintenance.IKeystoreMaintenance]
+96	android.security.metrics: [android.security.metrics.IKeystoreMetrics]
+97	android.service.gatekeeper.IGateKeeperService: []
+98	android.system.keystore2.IKeystoreService/default: [android.system.keystore2.IKeystoreService]
+302	sec_key_att_app_id_provider: [android.security.keystore.IKeyAttestationApplicationIdProvider]
+---PROP
+[init.svc.gatekeeperd]: [running]
+[init.svc.keystore2]: [running]
+[persist.device_config.aconfig_flags.remote_key_provisioning_native.enable_rkpd]: [false]
+[remote_provisioning.hostname]: [remoteprovisioning.googleapis.com]
+[ro.hardware.gatekeeper]: [trusty]
+[ro.hardware.keystore]: [trusty]
+[ro.hardware.keystore_desede]: [true]
+[ro.product.brand_for_attestation]: [google]
+[ro.product.device_for_attestation]: [akita]
+[ro.product.manufacturer_for_attestation]: [Google]
+[ro.product.model_for_attestation]: [Pixel 8a]
+[ro.product.name_for_attestation]: [akita]
+[ro.strongbox.manufacturer]: [Google]
+[ro.strongbox.model]: [Titan-M2]
+---DUMP
+keystore2 running
+
+Device info for r#TRUSTED_ENVIRONMENT with Uuid([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1])
+  HAL version:              400
+  Implementation name:      TEE KeyMint in Rust
+  Implementation author:    Google
+  Timestamp token required: false
+Device info for r#STRONGBOX with Uuid([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2])
+  HAL version:              300
+  Implementation name:      CitadelKeymint
+  Implementation author:    Google
+  Timestamp token required: true
+
+Attested module information (DER-encoded):
+  318205c03016040e636f6d2e616e64726f69642e62740204158ace503017040f636f6d2e616e64726f69642e6172740204158c11c03017040f636f6d2e616e64726f69642e7577620204158c6b2030180410636f6d2e616e64726f69642e6164626402041586c7ec30150410636f6d2e616e64726f69642e6931386e02010130180410636f6d2e616e64726f69642e726b70640204158ad85030180410636f6d2e616e64726f69642e7669727402041585f2df30180410636f6d2e616e64726f69642e776966690204158c6b7030190411636f6d2e616e64726f69642e697073656302041586c32830190411636f6d2e616e64726f69642e6d656469610204158c5fcc301a0412636f6d2e616e64726f69642e636f6d706f7302041585f2df301a0412636f6d2e616e64726f69642e7265736f6c760204158c6b48301a0412636f6d2e616e64726f69642e73646b6578740204158ace00301a0412636f6d2e616e64726f69642e747a6461746102041586d18830180413636f6d2e616e64726f69642e72756e74696d65020101301d0415636f6d2e616e64726f69642e6170707365617263680204158c6fa8301d0415636f6d2e616e64726f69642e636f6e736372797074020415897af0301d0415636f6d2e616e64726f69642e6f732e7374617473640204158ad814301d0415636f6d2e616e64726f69642e70726f66696c696e6702041586c490301d0415636f6d2e616e64726f69642e746574686572696e670204158c6bac301e0416636f6d2e616e64726f69642e6164736572766963657302041586c328301b0416636f6d2e616e64726f69642e6465766963656c6f636b020101301e0416636f6d2e616e64726f69642e7065726d697373696f6e0204158c6bc0301e0416636f6d2e616e64726f69642e7363686564756c696e6702041586c328301f0417636f6d2e616e64726f69642e657874736572766963657302041586c32b301f0417636f6d2e616e64726f69642e6e666373657276696365730204158c6b98301f0417636f6d2e616e64726f69642e7570726f6265737461747302041586c328301d0418636f6d2e616e64726f69642e68617264776172652e636173020101301e0419636f6d2e616e64726f69642e617065782e6374732e7368696d02010130210419636f6d2e616e64726f69642e63656c6c62726f6164636173740204158c6c3830210419636f6d2e616e64726f69642e63726173687265636f766572790204158c6b2030210419636f6d2e616e64726f69642e6865616c74686669746e6573730204158ad79c30210419636f6d2e616e64726f69642e6d656469612e7377636f6465630204158c5fcc30210419636f6d2e616e64726f69642e6d6564696170726f76696465720204158c5fcc30210419636f6d2e616e64726f69642e74656c6570686f6e79636f726502041586c328301e0419636f6d2e676f6f676c652e706978656c2e776966692e6578740201013022041a636f6d2e616e64726f69642e6e657572616c6e6574776f726b7302041586c3283023041b636f6d2e676f6f676c652e616e64726f69642e7769646576696e6502040b56fcf23023041b636f6d2e676f6f676c652e706978656c2e63616d6572612e68616c0204721e9c863025041d636f6d2e676f6f676c652e706978656c2e65756963632e75706461746502041585f2df30280420636f6d2e616e64726f69642e636f6e666967696e66726173747275637475726502041586c328302b0423636f6d2e616e64726f69642e6f6e646576696365706572736f6e616c697a6174696f6e02041586c3283030042b636f6d2e676f6f676c652e616e64726f69642e68617264776172652e62696f6d6574726963732e666163650201013031042c636f6d2e616e64726f69642e68617264776172652e62696f6d6574726963732e666163652e7669727475616c02010230380433636f6d2e616e64726f69642e68617264776172652e62696f6d6574726963732e66696e6765727072696e742e7669727475616c020101
+
+---VINTF
+        vendor/google_nos/host/android/hals/keymaster/aidl/strongbox/android.hardware.security.rkp-service.citadel.xml
+        device/google/gs-common/audio/aidl/manifest.xml
+        device/google/gs-common/pixel_ril/manifest_ril_ds.xml
+        device/google/gs-common/touch/twoshay/aidl/manifest_zuma.xml
+--
+        <name>android.hardware.security.keymint</name>
+        <version>3</version>
+        <fqname>IRemotelyProvisionedComponent/strongbox</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>com.google.input</name>
+--
+        system/core/trusty/gatekeeper/android.hardware.gatekeeper-service.trusty.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <fqname>IGatekeeper/default</fqname>
+    </hal>
+</manifest>
+<!--
+--
+        vendor/google_nos/host/android/hals/keymaster/aidl/strongbox/android.hardware.security.keymint-service.citadel.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.security.keymint</name>
+        <version>3</version>
+        <fqname>IKeyMintDevice/strongbox</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.sharedsecret</name>
+        <fqname>ISharedSecret/strongbox</fqname>
+    </hal>
+</manifest>
+<!--
+--
+        system/core/trusty/keymint/android.hardware.security.keymint-service.rust.trusty.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.security.keymint</name>
+        <version>4</version>
+        <fqname>IKeyMintDevice/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.keymint</name>
+        <version>3</version>
+        <fqname>IRemotelyProvisionedComponent/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.secureclock</name>
+        <fqname>ISecureClock/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.security.sharedsecret</name>
+        <fqname>ISharedSecret/default</fqname>
+    </hal>
+</manifest>
+<!--
+--
+        vendor/google_nos/host/android/hals/weaver/citadel/android.hardware.weaver-service.citadel.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.weaver</name>
+        <version>2</version>
+        <fqname>IWeaver/default</fqname>
+    </hal>
+</manifest>
+<!--
