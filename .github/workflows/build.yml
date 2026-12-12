@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  apple:
     # Hosted macOS runners are virtual machines with no Secure Enclave, so
     # this job only checks that everything compiles. It cannot run the probe
     # or the sweep; those need a real Apple silicon Mac or iPhone.
