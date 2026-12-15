@@ -1,0 +1,65 @@
+ro.product.manufacturer=Google
+ro.product.model=Pixel 11 Pro XL
+ro.product.device=kodiak
+ro.build.version.release=17
+ro.build.version.sdk=37
+ro.build.version.security_patch=2026-12-05
+ro.vendor.build.security_patch=2026-12-05
+ro.boot.vbmeta.device_state=locked
+ro.boot.verifiedbootstate=green
+ro.build.fingerprint=google/kodiak/kodiak:17/CP4A.261205.008.B2/16937301:user/release-keys
+ro.soc.manufacturer=Google
+ro.soc.model=Tensor G6
+ro.hardware=kodiak
+ro.product.first_api_level=37
+ro.vendor.api_level=202604
+---FEAT
+feature:android.hardware.biometrics.face
+feature:android.hardware.fingerprint
+feature:android.hardware.hardware_keystore=500
+feature:android.hardware.keystore.app_attest_key
+feature:android.hardware.security.model.compatible
+feature:android.hardware.strongbox_keystore=400
+---SVC
+43	android.hardware.gatekeeper.IGatekeeper/default: []
+93	android.hardware.security.keymint.IKeyMintDevice/default: []
+94	android.hardware.security.keymint.IKeyMintDevice/strongbox: []
+95	android.hardware.security.keymint.IRemotelyProvisionedComponent/avf: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+96	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+97	android.hardware.security.keymint.IRemotelyProvisionedComponent/strongbox: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+99	android.hardware.security.secureclock.ISecureClock/default: []
+100	android.hardware.security.sharedsecret.ISharedSecret/default: []
+101	android.hardware.security.sharedsecret.ISharedSecret/strongbox: []
+112	android.hardware.weaver.IWeaver/default: []
+121	android.security.legacykeystore: [android.security.legacykeystore.ILegacyKeystore]
+124	android.service.gatekeeper.IGateKeeperService: []
+125	android.system.keystore2.IKeystoreService/default: [android.system.keystore2.IKeystoreService]
+353	sec_key_att_app_id_provider: [android.security.keystore.IKeyAttestationApplicationIdProvider]
+---PROP
+[init.svc.gatekeeperd]: [running]
+[init.svc.keystore2]: [running]
+[remote_provisioning.hostname]: [remoteprovisioning.googleapis.com]
+[remote_provisioning.strongbox.rkp_only]: [1]
+[remote_provisioning.tee.rkp_only]: [1]
+[ro.hardware.gatekeeper]: [trusty]
+[ro.hardware.keystore]: [trusty]
+[ro.hardware.keystore_desede]: [true]
+[ro.product.brand_for_attestation]: [google]
+[ro.product.device_for_attestation]: [kodiak]
+[ro.product.manufacturer_for_attestation]: [Google]
+[ro.product.model_for_attestation]: [Pixel 11 Pro XL]
+[ro.product.name_for_attestation]: [kodiak]
+[ro.strongbox.manufacturer]: [Google]
+[ro.strongbox.model]: [Titan-M3]
+---DUMP
+---VINTF
+<!--
+    Input:
+        system/core/trusty/gatekeeper/android.hardware.gatekeeper-service.trusty.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.gatekeeper</name>
+        <fqname>IGatekeeper/default</fqname>
+    </hal>
+</manifest>
